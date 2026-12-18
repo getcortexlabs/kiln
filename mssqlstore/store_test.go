@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/getcortexlabs/kiln/driver"
 	_ "github.com/microsoft/go-mssqldb"
-	"github.com/rafaelaugustos/kiln/driver"
 )
 
 func dsn() string {

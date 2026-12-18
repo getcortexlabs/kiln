@@ -8,7 +8,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const hexDigits = "0123456789abcdef"

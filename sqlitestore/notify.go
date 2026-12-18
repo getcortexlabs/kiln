@@ -7,7 +7,7 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 var errClosed = errors.New("kiln: store closed")

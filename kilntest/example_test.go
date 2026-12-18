@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/rafaelaugustos/kiln"
-	"github.com/rafaelaugustos/kiln/kilntest"
+	"github.com/getcortexlabs/kiln"
+	"github.com/getcortexlabs/kiln/kilntest"
 )
 
 type ResizeImage struct {

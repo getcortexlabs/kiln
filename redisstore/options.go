@@ -3,7 +3,7 @@ package redisstore
 import (
 	"fmt"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 type config struct {

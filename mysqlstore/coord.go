@@ -9,7 +9,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const sqlLead = `INSERT INTO {p}leases (name, holder, expires_at, acquired_at)

@@ -14,7 +14,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const logEvery = 10 * time.Second
@@ -22,7 +22,7 @@ const logEvery = 10 * time.Second
 var version = buildVersion()
 
 func buildVersion() string {
-	const module = "github.com/rafaelaugustos/kiln"
+	const module = "github.com/getcortexlabs/kiln"
 	bi, ok := debug.ReadBuildInfo()
 	if !ok {
 		return "kiln/devel"

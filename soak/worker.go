@@ -10,7 +10,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/rafaelaugustos/kiln"
+	"github.com/getcortexlabs/kiln"
 )
 
 type recorder struct {

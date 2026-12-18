@@ -7,7 +7,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const jobColumns = `id, claim, kind, queue, args, meta, tags, priority, attempt, max_attempts, timeout_ms, run_at,

@@ -7,9 +7,9 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/getcortexlabs/kiln/driver"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/rafaelaugustos/kiln/driver"
 )
 
 const jobColumns = `j.id, j.claim, j.kind, j.queue, j.args, j.meta, array_remove(j.tags, NULL), j.priority, j.attempt,

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 // Schedule is a parsed spec. It is immutable and safe for concurrent use.

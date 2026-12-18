@@ -5,8 +5,8 @@ import { withMermaid } from 'vitepress-plugin-mermaid'
 const site = 'https://kiln.rafaelaugusto.dev'
 const socialImageAlt =
   'Kiln. Background jobs for Go, forged in SQL. Retries, workflows, recurring jobs and a dashboard, with a furnace feeding a pipeline of jobs.'
-const repo = 'https://github.com/rafaelaugustos/kiln'
-const api = 'https://pkg.go.dev/github.com/rafaelaugustos/kiln'
+const repo = 'https://github.com/getcortexlabs/kiln'
+const api = 'https://pkg.go.dev/github.com/getcortexlabs/kiln'
 const cortex = '<a href="https://getcortexlabs.com/">Cortex Labs</a>'
 
 const changelog = readFileSync(new URL('../../CHANGELOG.md', import.meta.url), 'utf8')

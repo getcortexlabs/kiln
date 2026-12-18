@@ -1,4 +1,4 @@
-module github.com/rafaelaugustos/kiln/compat/v031
+module github.com/getcortexlabs/kiln/compat/v031
 
 go 1.27.0
 

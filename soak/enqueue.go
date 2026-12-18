@@ -9,7 +9,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/rafaelaugustos/kiln"
+	"github.com/getcortexlabs/kiln"
 )
 
 type enqueuer struct {

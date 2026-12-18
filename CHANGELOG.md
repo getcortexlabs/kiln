@@ -3,6 +3,17 @@
 Every module in this repository (`kiln`, `pgstore`, `mysqlstore`, `mssqlstore`, `sqlitestore`, `redisstore`, `kilnotel`,
 `redisbus`) is released together under the same version. The GitHub releases have the full notes.
 
+## v1.3.0 (2026-12-18)
+
+### Changed
+- The Go module path is now `github.com/getcortexlabs/kiln` for kiln and all its submodules.
+  The OpenTelemetry instrumentation scope is now `github.com/getcortexlabs/kiln/kilnotel`.
+
+### Upgrading
+- Update all kiln import paths together, including stores and instrumentation, then run
+  `go mod tidy`. Go treats packages at different paths as distinct types. Versions through
+  v1.2.0 retain their original paths. Database schemas and the dashboard JSON API are unchanged.
+
 ## v1.2.0 (2026-12-18)
 
 ### Dashboard
@@ -59,7 +70,7 @@ for the SQL stores, and the public API and the store interface only gained thing
 ### Upgrading
 - No schema changes for the existing stores, and no API changes: update every kiln module to v1.1.0
   together.
-- `redisstore` is a new module, `github.com/rafaelaugustos/kiln/redisstore`. It needs Redis 7.0 or later
+- `redisstore` is a new module, `github.com/getcortexlabs/kiln/redisstore`. It needs Redis 7.0 or later
   with `maxmemory-policy noeviction`.
 - An outbox creates its own two tables, `outbox` and `outbox_failed`, the first time `NewOutbox` runs,
   next to kiln's tables or wherever `Schema` or `Prefix` says.

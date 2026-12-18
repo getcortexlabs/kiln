@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rafaelaugustos/kiln"
-	"github.com/rafaelaugustos/kiln/kilnotel"
-	"github.com/rafaelaugustos/kiln/memstore"
+	"github.com/getcortexlabs/kiln"
+	"github.com/getcortexlabs/kiln/kilnotel"
+	"github.com/getcortexlabs/kiln/memstore"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
@@ -60,7 +60,7 @@ func TestTraceFollowsJob(t *testing.T) {
 	if handler.SpanID() != consumer.SpanContext.SpanID() {
 		t.Errorf("handler ran in span %s, want %s", handler.SpanID(), consumer.SpanContext.SpanID())
 	}
-	if name := consumer.InstrumentationScope.Name; name != "github.com/rafaelaugustos/kiln/kilnotel" {
+	if name := consumer.InstrumentationScope.Name; name != "github.com/getcortexlabs/kiln/kilnotel" {
 		t.Errorf("instrumentation scope = %q", name)
 	}
 

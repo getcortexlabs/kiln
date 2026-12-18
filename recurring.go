@@ -9,8 +9,8 @@ import (
 	"slices"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/cron"
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/cron"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const (

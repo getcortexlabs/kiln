@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/getcortexlabs/kiln/driver"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/rafaelaugustos/kiln/driver"
 )
 
 const sqlHeartbeat = `INSERT INTO {s}.servers AS s (id, host, pid, version, queues, kinds, workers, running, started_at, heartbeat_at)

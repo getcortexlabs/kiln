@@ -14,7 +14,7 @@ Os números do MySQL são dominados pela latência de commit nesse setup (binlog
 4-6ms por commit); um servidor com um disco mais rápido tem um resultado bem melhor.
 
 Comparado com o [River](https://github.com/riverqueue/river) v0.47 no mesmo PostgreSQL, alternando
-rodadas entre as duas bibliotecas ([bench/](https://github.com/rafaelaugustos/kiln/blob/main/bench/README.md)):
+rodadas entre as duas bibliotecas ([bench/](https://github.com/getcortexlabs/kiln/blob/main/bench/README.md)):
 
 | Cenário | kiln | River (padrão) | River (pausa de busca de 1ms) |
 |---|---|---|---|
@@ -132,5 +132,5 @@ cd soak && go run . -duration 24h -rate 20
 PostgreSQL, que guarda o resumo, os logs dos workers, CPU e memória a cada 5 minutos, e um dump do banco
 de dados em `soak/vps/evidence`.
 
-Veja [soak/README.md](https://github.com/rafaelaugustos/kiln/blob/main/soak/README.md) para as flags.
+Veja [soak/README.md](https://github.com/getcortexlabs/kiln/blob/main/soak/README.md) para as flags.
 `-container none` pula os restarts do banco de dados quando outros testes compartilham o mesmo banco.

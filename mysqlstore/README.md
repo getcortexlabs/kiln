@@ -1,6 +1,6 @@
 # mysqlstore
 
-MySQL 8.0.19+ storage for [kiln](https://github.com/rafaelaugustos/kiln), on any `*sql.DB` opened with
+MySQL 8.0.19+ storage for [kiln](https://github.com/getcortexlabs/kiln), on any `*sql.DB` opened with
 `github.com/go-sql-driver/mysql`.
 
 ```go

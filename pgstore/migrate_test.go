@@ -9,8 +9,8 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/getcortexlabs/kiln/driver"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/rafaelaugustos/kiln/driver"
 )
 
 const v020 = 1

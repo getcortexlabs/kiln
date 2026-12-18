@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/rafaelaugustos/kiln/memstore"
+	"github.com/getcortexlabs/kiln/memstore"
 )
 
 type ptrArgs struct{}

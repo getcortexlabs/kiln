@@ -6,8 +6,8 @@ import (
 	"errors"
 	"testing"
 
+	"github.com/getcortexlabs/kiln/driver"
 	_ "github.com/jackc/pgx/v5/stdlib"
-	"github.com/rafaelaugustos/kiln/driver"
 )
 
 func TestTxWriter(t *testing.T) {

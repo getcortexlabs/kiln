@@ -3,8 +3,8 @@ package mysqlstore
 import (
 	"testing"
 
-	"github.com/rafaelaugustos/kiln/driver"
-	"github.com/rafaelaugustos/kiln/drivertest"
+	"github.com/getcortexlabs/kiln/driver"
+	"github.com/getcortexlabs/kiln/drivertest"
 )
 
 func TestConformance(t *testing.T) {

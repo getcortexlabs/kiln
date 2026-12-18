@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 func TestStatsAttribution(t *testing.T) {

@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const sqlLockParents = `SELECT 'j', j.id, j.state FROM OPENJSON(@parents) WITH (id BIGINT '$') v

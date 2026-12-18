@@ -6,10 +6,10 @@ import (
 	"slices"
 	"time"
 
+	"github.com/getcortexlabs/kiln/driver"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/rafaelaugustos/kiln/driver"
 )
 
 const sqlPruneArchive = `WITH d AS (

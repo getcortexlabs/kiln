@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const sqlParents = `SELECT id, state FROM {p}jobs WHERE id IN (SELECT value FROM json_each(?))

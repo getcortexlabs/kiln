@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 var txTests = []test{

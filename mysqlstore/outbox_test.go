@@ -4,9 +4,9 @@ import (
 	"context"
 	"testing"
 
-	"github.com/rafaelaugustos/kiln/driver"
-	"github.com/rafaelaugustos/kiln/drivertest"
-	"github.com/rafaelaugustos/kiln/mysqlstore"
+	"github.com/getcortexlabs/kiln/driver"
+	"github.com/getcortexlabs/kiln/drivertest"
+	"github.com/getcortexlabs/kiln/mysqlstore"
 )
 
 func TestOutbox(t *testing.T) {

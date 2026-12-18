@@ -1,11 +1,11 @@
-module github.com/rafaelaugustos/kiln/redisstore
+module github.com/getcortexlabs/kiln/redisstore
 
 go 1.27.0
 
 toolchain go1.27.1
 
 require (
-	github.com/rafaelaugustos/kiln v1.2.0
+	github.com/getcortexlabs/kiln v1.3.0
 	github.com/redis/go-redis/v9 v9.22.0
 )
 
@@ -15,4 +15,4 @@ require (
 	golang.org/x/sys v0.30.0 // indirect
 )
 
-replace github.com/rafaelaugustos/kiln => ../
+replace github.com/getcortexlabs/kiln => ../

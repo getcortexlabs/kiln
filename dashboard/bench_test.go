@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/rafaelaugustos/kiln"
-	"github.com/rafaelaugustos/kiln/memstore"
+	"github.com/getcortexlabs/kiln"
+	"github.com/getcortexlabs/kiln/memstore"
 )
 
 func benchHandler(b *testing.B) (http.Handler, int64) {

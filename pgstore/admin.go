@@ -7,9 +7,9 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/getcortexlabs/kiln/driver"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/rafaelaugustos/kiln/driver"
 )
 
 const chunk = 1000

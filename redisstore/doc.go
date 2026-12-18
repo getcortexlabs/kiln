@@ -32,12 +32,12 @@
 //
 // The store must never lose keys to eviction, so [New] refuses a server whose maxmemory-policy
 // evicts any key. Finished jobs stay in memory until they are pruned, which makes
-// [github.com/rafaelaugustos/kiln.ServerConfig.Retention] the setting that sizes the server.
+// [github.com/getcortexlabs/kiln.ServerConfig.Retention] the setting that sizes the server.
 //
 // # Transactions
 //
 // Redis is not the application's database, so the store has no writer bound to the application's
-// transaction of its own. An outbox gives one: [github.com/rafaelaugustos/kiln/pgstore.NewOutbox]
+// transaction of its own. An outbox gives one: [github.com/getcortexlabs/kiln/pgstore.NewOutbox]
 // and its mysqlstore counterpart keep the jobs of a transaction in a small table of the
 // application's database, where they commit or roll back with it, and hand them to this store
 // right after the commit.

@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/getcortexlabs/kiln/driver"
 	"github.com/go-sql-driver/mysql"
-	"github.com/rafaelaugustos/kiln/driver"
 )
 
 var keepAll = driver.PruneParams{Succeeded: -1, Deleted: -1, Failed: -1}

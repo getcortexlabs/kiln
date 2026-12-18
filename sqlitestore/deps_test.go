@@ -6,7 +6,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 func inBatch(id int64) func(*driver.InsertParams) {

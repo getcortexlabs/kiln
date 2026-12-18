@@ -3,7 +3,7 @@ package memstore
 import (
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 type queue struct {

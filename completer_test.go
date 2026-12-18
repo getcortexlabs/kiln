@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
-	"github.com/rafaelaugustos/kiln/memstore"
+	"github.com/getcortexlabs/kiln/driver"
+	"github.com/getcortexlabs/kiln/memstore"
 )
 
 func mustEnqueueMany(t testing.TB, c *Client, n int, args Args, opts ...InsertOption) []int64 {

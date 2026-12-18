@@ -9,8 +9,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
-	"github.com/rafaelaugustos/kiln/internal/testhook"
+	"github.com/getcortexlabs/kiln/driver"
+	"github.com/getcortexlabs/kiln/internal/testhook"
 )
 
 func init() {

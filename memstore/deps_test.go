@@ -5,7 +5,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 func TestDoomCascade(t *testing.T) {

@@ -140,7 +140,7 @@ func (h *harness) describe(ctx context.Context, w io.Writer) error {
 	if bi, ok := debug.ReadBuildInfo(); ok {
 		for _, m := range bi.Deps {
 			switch m.Path {
-			case "github.com/rafaelaugustos/kiln", "github.com/rafaelaugustos/kiln/pgstore",
+			case "github.com/getcortexlabs/kiln", "github.com/getcortexlabs/kiln/pgstore",
 				"github.com/riverqueue/river", "github.com/riverqueue/river/riverdriver/riverpgxv5",
 				"github.com/jackc/pgx/v5":
 				v := m.Version

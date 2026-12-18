@@ -5,7 +5,7 @@ implementa `driver.Store`, e todos eles passam pela mesma suíte de conformidade
 dependências, lotes, chaves únicas e limites se comportam da mesma forma em cada um. Um novo store ganha
 esse comportamento do mesmo jeito: implemente a interface, depois faça o `drivertest.Run` passar.
 
-A [documentação do pacote driver](https://pkg.go.dev/github.com/rafaelaugustos/kiln/driver) é o
+A [documentação do pacote driver](https://pkg.go.dev/github.com/getcortexlabs/kiln/driver) é o
 contrato. A visão geral dela explica estados, capturas, limites e taxas; a documentação de cada método
 detalha o que esse método precisa fazer.
 

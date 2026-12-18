@@ -13,13 +13,13 @@ import (
 	"testing"
 	"time"
 
+	"github.com/getcortexlabs/kiln/driver"
+	"github.com/getcortexlabs/kiln/mysqlstore"
+	"github.com/getcortexlabs/kiln/pgstore"
+	"github.com/getcortexlabs/kiln/sqlitestore"
 	"github.com/go-sql-driver/mysql"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/rafaelaugustos/kiln/driver"
-	"github.com/rafaelaugustos/kiln/mysqlstore"
-	"github.com/rafaelaugustos/kiln/pgstore"
-	"github.com/rafaelaugustos/kiln/sqlitestore"
 	_ "modernc.org/sqlite"
 )
 

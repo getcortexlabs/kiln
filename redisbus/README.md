@@ -1,6 +1,6 @@
 # redisbus
 
-Redis Pub/Sub wakeups for [kiln](https://github.com/rafaelaugustos/kiln) stores that have no notifications
+Redis Pub/Sub wakeups for [kiln](https://github.com/getcortexlabs/kiln) stores that have no notifications
 of their own.
 
 `pgstore` wakes servers with `LISTEN`/`NOTIFY`. MySQL has nothing like it and SQLite can only notify servers

@@ -9,10 +9,10 @@ import (
 	"strings"
 	"time"
 
+	"github.com/getcortexlabs/kiln/driver"
+	"github.com/getcortexlabs/kiln/internal/outbox"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/rafaelaugustos/kiln/driver"
-	"github.com/rafaelaugustos/kiln/internal/outbox"
 )
 
 var _ driver.Outbox = (*Outbox)(nil)

@@ -8,8 +8,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/rafaelaugustos/kiln"
-	"github.com/rafaelaugustos/kiln/examples/internal/setup"
+	"github.com/getcortexlabs/kiln"
+	"github.com/getcortexlabs/kiln/examples/internal/setup"
 )
 
 type CallWebhook struct{ URL string }

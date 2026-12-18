@@ -7,7 +7,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const sqlLockLimits = `SELECT limit_key, max, active, rate, per_us, burst, tat, admit_tat FROM {p}limits FORCE INDEX (PRIMARY)

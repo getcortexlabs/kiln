@@ -1,23 +1,23 @@
-module github.com/rafaelaugustos/kiln/soak
+module github.com/getcortexlabs/kiln/soak
 
 go 1.27.0
 
 toolchain go1.27.1
 
 replace (
-	github.com/rafaelaugustos/kiln => ../
-	github.com/rafaelaugustos/kiln/mysqlstore => ../mysqlstore
-	github.com/rafaelaugustos/kiln/pgstore => ../pgstore
-	github.com/rafaelaugustos/kiln/redisstore => ../redisstore
+	github.com/getcortexlabs/kiln => ../
+	github.com/getcortexlabs/kiln/mysqlstore => ../mysqlstore
+	github.com/getcortexlabs/kiln/pgstore => ../pgstore
+	github.com/getcortexlabs/kiln/redisstore => ../redisstore
 )
 
 require (
+	github.com/getcortexlabs/kiln v1.3.0
+	github.com/getcortexlabs/kiln/mysqlstore v1.3.0
+	github.com/getcortexlabs/kiln/pgstore v1.3.0
+	github.com/getcortexlabs/kiln/redisstore v1.3.0
 	github.com/go-sql-driver/mysql v1.10.1
 	github.com/jackc/pgx/v5 v5.12.0
-	github.com/rafaelaugustos/kiln v1.2.0
-	github.com/rafaelaugustos/kiln/mysqlstore v1.2.0
-	github.com/rafaelaugustos/kiln/pgstore v1.2.0
-	github.com/rafaelaugustos/kiln/redisstore v1.2.0
 	github.com/redis/go-redis/v9 v9.22.0
 )
 

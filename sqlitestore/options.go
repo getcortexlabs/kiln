@@ -1,6 +1,6 @@
 package sqlitestore
 
-import "github.com/rafaelaugustos/kiln/driver"
+import "github.com/getcortexlabs/kiln/driver"
 
 // Option configures [New] and [Migrate].
 type Option func(*config)

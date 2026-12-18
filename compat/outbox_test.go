@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/getcortexlabs/kiln"
+	"github.com/getcortexlabs/kiln/pgstore"
+	"github.com/getcortexlabs/kiln/redisstore"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/rafaelaugustos/kiln"
-	"github.com/rafaelaugustos/kiln/pgstore"
-	"github.com/rafaelaugustos/kiln/redisstore"
 	"github.com/redis/go-redis/v9"
 )
 

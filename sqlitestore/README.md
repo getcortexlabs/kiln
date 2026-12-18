@@ -1,6 +1,6 @@
 # sqlitestore
 
-SQLite 3.38+ storage for [kiln](https://github.com/rafaelaugustos/kiln), on any `*sql.DB` from a
+SQLite 3.38+ storage for [kiln](https://github.com/getcortexlabs/kiln), on any `*sql.DB` from a
 `database/sql` SQLite driver. Its tests and CI use `modernc.org/sqlite`, which needs no cgo.
 
 ```go

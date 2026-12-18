@@ -1,12 +1,12 @@
 # kilnotel
 
-OpenTelemetry tracing and metrics for [kiln](https://github.com/rafaelaugustos/kiln). It depends only on
+OpenTelemetry tracing and metrics for [kiln](https://github.com/getcortexlabs/kiln). It depends only on
 the OpenTelemetry API, so it works with whatever SDK and exporters your application already configures.
 
 ## Install
 
 ```
-go get github.com/rafaelaugustos/kiln/kilnotel
+go get github.com/getcortexlabs/kiln/kilnotel
 ```
 
 ## Wiring

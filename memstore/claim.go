@@ -3,7 +3,7 @@ package memstore
 import (
 	"context"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 // Claim moves up to q.Limit enqueued jobs to processing for q.Server and returns them, as

@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rafaelaugustos/kiln"
-	"github.com/rafaelaugustos/kiln/driver"
-	"github.com/rafaelaugustos/kiln/kilnotel"
+	"github.com/getcortexlabs/kiln"
+	"github.com/getcortexlabs/kiln/driver"
+	"github.com/getcortexlabs/kiln/kilnotel"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/propagation"

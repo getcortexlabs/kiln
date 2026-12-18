@@ -8,7 +8,7 @@ import (
 	"go.opentelemetry.io/otel/trace"
 )
 
-const scope = "github.com/rafaelaugustos/kiln/kilnotel"
+const scope = "github.com/getcortexlabs/kiln/kilnotel"
 
 const (
 	messagingSystem      attribute.Key = "messaging.system"

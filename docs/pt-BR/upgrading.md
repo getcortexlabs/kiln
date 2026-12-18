@@ -55,3 +55,10 @@ A v1.2.0 mantém a API Go e os schemas do banco. Atualize todos os módulos do k
 agora requer JavaScript no navegador. O binário Go inclui os arquivos compilados. Se você automatizou o
 envio dos formulários HTML antigos, passe a enviar JSON para `<prefix>/api/...`. Os clientes da API JSON
 continuam funcionando.
+
+A partir da v1.3.0, troque o prefixo de todos os imports de `github.com/rafaelaugustos/kiln`
+para `github.com/getcortexlabs/kiln`, incluindo stores e integrações. Rode `go mod tidy` e
+`go test ./...`. O Go trata os dois caminhos como módulos distintos. Atualize juntos os pacotes
+que trocam tipos do kiln. Ajuste os filtros de escopo do OpenTelemetry para
+`github.com/getcortexlabs/kiln/kilnotel`. As versões até a v1.2.0 mantêm os caminhos originais.
+Não é preciso migrar o banco de dados.

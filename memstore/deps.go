@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 func (s *Store) settle() {

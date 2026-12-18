@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 var totals = time.Date(1000, time.January, 1, 0, 0, 0, 0, time.UTC)

@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const pushHistory = `IF(v.entry IS NULL, j.history, JSON_ARRAY_APPEND(IF(JSON_LENGTH(j.history) >= 16,

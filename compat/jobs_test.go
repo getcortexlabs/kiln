@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/rafaelaugustos/kiln"
+	"github.com/getcortexlabs/kiln"
 )
 
 const (

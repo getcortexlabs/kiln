@@ -6,7 +6,7 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const limitColumns = `l.limit_key, l.[max], l.active, l.rate, l.per_us, l.burst, l.tat, l.admit_tat`

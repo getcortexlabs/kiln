@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/rafaelaugustos/kiln/driver"
-	"github.com/rafaelaugustos/kiln/internal/outbox"
+	"github.com/getcortexlabs/kiln/driver"
+	"github.com/getcortexlabs/kiln/internal/outbox"
 )
 
 var _ driver.Outbox = (*Outbox)(nil)

@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/getcortexlabs/kiln/driver"
 	"github.com/go-sql-driver/mysql"
-	"github.com/rafaelaugustos/kiln/driver"
 )
 
 func packet(n int) func(*mysql.Config) {

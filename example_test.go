@@ -6,8 +6,8 @@ import (
 	"log"
 	"time"
 
-	"github.com/rafaelaugustos/kiln"
-	"github.com/rafaelaugustos/kiln/memstore"
+	"github.com/getcortexlabs/kiln"
+	"github.com/getcortexlabs/kiln/memstore"
 )
 
 type SendEmail struct {

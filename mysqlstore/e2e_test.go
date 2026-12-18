@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rafaelaugustos/kiln"
-	"github.com/rafaelaugustos/kiln/driver"
-	"github.com/rafaelaugustos/kiln/mysqlstore"
+	"github.com/getcortexlabs/kiln"
+	"github.com/getcortexlabs/kiln/driver"
+	"github.com/getcortexlabs/kiln/mysqlstore"
 )
 
 type double struct{ N int }

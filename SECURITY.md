@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please don't open a public issue. Report it privately through the repository's
-[Security tab](https://github.com/rafaelaugustos/kiln/security/advisories/new) ("Report a vulnerability"),
+[Security tab](https://github.com/getcortexlabs/kiln/security/advisories/new) ("Report a vulnerability"),
 with what you found, the versions affected and, if you can, a way to reproduce it.
 
 You'll get an answer within a few days. Once a fix is released, the advisory is published with credit to

@@ -40,7 +40,7 @@ checks; a second Ctrl-C quits.
 which the harness restarts through the Docker socket, so nothing else on the host is touched:
 
 ```
-git clone https://github.com/rafaelaugustos/kiln && cd kiln/soak/vps
+git clone https://github.com/getcortexlabs/kiln && cd kiln/soak/vps
 docker compose up -d --build
 ```
 

@@ -4,8 +4,8 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/getcortexlabs/kiln/driver"
 	mssql "github.com/microsoft/go-mssqldb"
-	"github.com/rafaelaugustos/kiln/driver"
 )
 
 const (
