@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const countCap = 100000

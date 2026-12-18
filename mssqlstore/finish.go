@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const sqlLockRunning = `SELECT CAST(SYSUTCDATETIME() AS DATETIME2(6)), j.id, j.claim, j.attempt, j.queue,

@@ -5,11 +5,11 @@ import (
 	"fmt"
 	"log"
 
+	"github.com/getcortexlabs/kiln"
+	"github.com/getcortexlabs/kiln/examples/internal/setup"
+	"github.com/getcortexlabs/kiln/pgstore"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/rafaelaugustos/kiln"
-	"github.com/rafaelaugustos/kiln/examples/internal/setup"
-	"github.com/rafaelaugustos/kiln/pgstore"
 )
 
 type SendReceipt struct {

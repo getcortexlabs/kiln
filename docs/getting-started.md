@@ -5,7 +5,7 @@ kiln needs Go 1.27 or later.
 ## With SQLite, nothing to install
 
 ```
-go get github.com/rafaelaugustos/kiln github.com/rafaelaugustos/kiln/sqlitestore modernc.org/sqlite
+go get github.com/getcortexlabs/kiln github.com/getcortexlabs/kiln/sqlitestore modernc.org/sqlite
 ```
 
 ```go
@@ -18,8 +18,8 @@ import (
 	"os"
 	"os/signal"
 
-	"github.com/rafaelaugustos/kiln"
-	"github.com/rafaelaugustos/kiln/sqlitestore"
+	"github.com/getcortexlabs/kiln"
+	"github.com/getcortexlabs/kiln/sqlitestore"
 	_ "modernc.org/sqlite"
 )
 
@@ -73,11 +73,11 @@ file for the next run.
 
 ```
 docker run -d --name kiln-postgres -p 5432:5432 -e POSTGRES_PASSWORD=kiln postgres:17
-go get github.com/rafaelaugustos/kiln/pgstore
+go get github.com/getcortexlabs/kiln/pgstore
 ```
 
 Swap the store and keep the rest of the program, importing `github.com/jackc/pgx/v5/pgxpool` and
-`github.com/rafaelaugustos/kiln/pgstore` in place of the SQLite packages:
+`github.com/getcortexlabs/kiln/pgstore` in place of the SQLite packages:
 
 ```go
 pool, err := pgxpool.New(ctx, "postgres://postgres:kiln@localhost:5432/postgres")
@@ -99,6 +99,6 @@ the application can keep using or close its pool.
 through `mysqlstore` and `mssqlstore`; [Storage backends](backends.md) covers what each database
 needs.
 
-Complete, runnable programs for each topic below live in [examples/](https://github.com/rafaelaugustos/kiln/blob/main/examples/): [basic](https://github.com/rafaelaugustos/kiln/blob/main/examples/basic),
-[workflow](https://github.com/rafaelaugustos/kiln/blob/main/examples/workflow), [recurring](https://github.com/rafaelaugustos/kiln/blob/main/examples/recurring), [throttling](https://github.com/rafaelaugustos/kiln/blob/main/examples/throttling),
-[transactional](https://github.com/rafaelaugustos/kiln/blob/main/examples/transactional) and [dashboard](https://github.com/rafaelaugustos/kiln/blob/main/examples/dashboard).
+Complete, runnable programs for each topic below live in [examples/](https://github.com/getcortexlabs/kiln/blob/main/examples/): [basic](https://github.com/getcortexlabs/kiln/blob/main/examples/basic),
+[workflow](https://github.com/getcortexlabs/kiln/blob/main/examples/workflow), [recurring](https://github.com/getcortexlabs/kiln/blob/main/examples/recurring), [throttling](https://github.com/getcortexlabs/kiln/blob/main/examples/throttling),
+[transactional](https://github.com/getcortexlabs/kiln/blob/main/examples/transactional) and [dashboard](https://github.com/getcortexlabs/kiln/blob/main/examples/dashboard).

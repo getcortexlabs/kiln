@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const pushHistory = `CASE WHEN v.entry IS NULL THEN j.history

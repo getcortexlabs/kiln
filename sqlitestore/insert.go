@@ -8,7 +8,7 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const maxTitle = 200

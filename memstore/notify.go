@@ -3,7 +3,7 @@ package memstore
 import (
 	"context"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 type sub struct {

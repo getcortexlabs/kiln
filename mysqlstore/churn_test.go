@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 func metric(t *testing.T, s *Store, name string) int64 {

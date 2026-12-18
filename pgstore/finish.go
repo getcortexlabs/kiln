@@ -5,8 +5,8 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/getcortexlabs/kiln/driver"
 	"github.com/jackc/pgx/v5"
-	"github.com/rafaelaugustos/kiln/driver"
 )
 
 const archiveColumns = `id, state, queue, kind, priority, attempt, max_attempts, claim, timeout_ms, run_at, created_at,

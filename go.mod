@@ -1,4 +1,4 @@
-module github.com/rafaelaugustos/kiln
+module github.com/getcortexlabs/kiln
 
 go 1.27.0
 

@@ -8,9 +8,9 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/rafaelaugustos/kiln"
-	"github.com/rafaelaugustos/kiln/dashboard"
-	"github.com/rafaelaugustos/kiln/examples/internal/setup"
+	"github.com/getcortexlabs/kiln"
+	"github.com/getcortexlabs/kiln/dashboard"
+	"github.com/getcortexlabs/kiln/examples/internal/setup"
 )
 
 type Ping struct{}

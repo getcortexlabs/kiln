@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/getcortexlabs/kiln/driver"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
-	"github.com/rafaelaugustos/kiln/driver"
 )
 
 const sqlOpenBatch = `INSERT INTO {s}.batches (description, meta) VALUES ($1, nullif($2, '')::jsonb) RETURNING id`

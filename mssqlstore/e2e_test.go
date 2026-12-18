@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rafaelaugustos/kiln"
+	"github.com/getcortexlabs/kiln"
 )
 
 type double struct{ N int }

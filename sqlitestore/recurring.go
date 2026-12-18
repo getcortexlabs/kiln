@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const recurringColumns = `id, spec, location, template, misfire, overlap, paused, next_run_at, last_run_at,

@@ -4,8 +4,8 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/getcortexlabs/kiln/driver"
 	"github.com/jackc/pgx/v5/pgconn"
-	"github.com/rafaelaugustos/kiln/driver"
 )
 
 const (

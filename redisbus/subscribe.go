@@ -8,7 +8,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 	"github.com/redis/go-redis/v9"
 )
 

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 // Batch groups jobs so that continuations can run once all of them have finished. Add jobs with

@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 // Insert inserts jobs as [driver.Writer.Insert] describes, in one script: the jobs, the admission

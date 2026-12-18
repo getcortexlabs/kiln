@@ -1,12 +1,12 @@
-module github.com/rafaelaugustos/kiln/pgstore
+module github.com/getcortexlabs/kiln/pgstore
 
 go 1.27.0
 
 toolchain go1.27.1
 
 require (
+	github.com/getcortexlabs/kiln v1.3.0
 	github.com/jackc/pgx/v5 v5.12.0
-	github.com/rafaelaugustos/kiln v1.2.0
 )
 
 require (
@@ -17,4 +17,4 @@ require (
 	golang.org/x/text v0.42.0 // indirect
 )
 
-replace github.com/rafaelaugustos/kiln => ../
+replace github.com/getcortexlabs/kiln => ../

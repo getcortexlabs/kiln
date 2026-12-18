@@ -11,7 +11,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/rafaelaugustos/kiln"
+	"github.com/getcortexlabs/kiln"
 )
 
 const drainLimit = 10 * time.Minute

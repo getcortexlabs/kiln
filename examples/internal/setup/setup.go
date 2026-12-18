@@ -4,8 +4,8 @@ import (
 	"context"
 	"os"
 
+	"github.com/getcortexlabs/kiln/pgstore"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/rafaelaugustos/kiln/pgstore"
 )
 
 func DBURL() string {

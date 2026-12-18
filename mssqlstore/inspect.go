@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const recordColumns = `j.id, j.claim, j.kind, j.queue, j.args, j.meta, j.tags, j.priority, j.attempt, j.max_attempts,

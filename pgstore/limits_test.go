@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 func limited(key string, n int) func(*driver.InsertParams) {

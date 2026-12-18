@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 // Heartbeat records that the server info describes is alive and returns the leases of its

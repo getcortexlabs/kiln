@@ -14,9 +14,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/rafaelaugustos/kiln"
-	"github.com/rafaelaugustos/kiln/driver"
-	"github.com/rafaelaugustos/kiln/memstore"
+	"github.com/getcortexlabs/kiln"
+	"github.com/getcortexlabs/kiln/driver"
+	"github.com/getcortexlabs/kiln/memstore"
 )
 
 func catalogs(t *testing.T) map[string]map[string]string {

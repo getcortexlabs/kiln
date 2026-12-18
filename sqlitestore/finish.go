@@ -7,7 +7,7 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const sqlRunning = `SELECT {now}, j.id, j.claim, j.attempt, j.queue, COALESCE(j.server, ''), COALESCE(j.limit_key, ''),

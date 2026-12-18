@@ -9,8 +9,8 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/getcortexlabs/kiln/driver"
 	"github.com/jackc/pgx/v5"
-	"github.com/rafaelaugustos/kiln/driver"
 )
 
 func after(on driver.Mask, ids ...int64) func(*driver.InsertParams) {

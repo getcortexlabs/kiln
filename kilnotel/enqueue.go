@@ -6,8 +6,8 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/rafaelaugustos/kiln"
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln"
+	"github.com/getcortexlabs/kiln/driver"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/propagation"

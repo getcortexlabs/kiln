@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const sqlLockParents = `(SELECT 'j', id, state, NULL FROM {p}jobs FORCE INDEX (PRIMARY) WHERE id IN (?) ORDER BY id FOR SHARE)

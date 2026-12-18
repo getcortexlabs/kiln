@@ -6,7 +6,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const sqlOpenBatch = `INSERT INTO {p}batches (description, meta, parent_id, created_at) VALUES (?, ?, ?, UTC_TIMESTAMP(6))`

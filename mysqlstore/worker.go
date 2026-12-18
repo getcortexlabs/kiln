@@ -8,7 +8,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const sqlHeartbeat = `INSERT INTO {p}servers (id, host, pid, version, queues, kinds, workers, running, started_at, heartbeat_at)

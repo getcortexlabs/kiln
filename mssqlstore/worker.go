@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const sqlHeartbeat = `MERGE {p}servers WITH (HOLDLOCK) AS s

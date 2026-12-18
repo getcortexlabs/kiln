@@ -50,3 +50,9 @@ v5.12.0, the pgx release with two security fixes.
 v1.2.0 keeps the Go API and database schemas unchanged. Update all kiln modules together. The dashboard
 now requires JavaScript in the browser. The Go binary includes the compiled assets. If you scripted the
 old HTML forms, switch to JSON requests under `<prefix>/api/...`. Existing JSON clients keep working.
+
+Starting with v1.3.0, change the prefix of all kiln imports from `github.com/rafaelaugustos/kiln`
+to `github.com/getcortexlabs/kiln`, including stores and integrations. Run `go mod tidy` and
+`go test ./...`. Go treats the two paths as separate modules, so update packages that exchange
+kiln types together. Update any OpenTelemetry scope filters to `github.com/getcortexlabs/kiln/kilnotel`.
+Versions through v1.2.0 keep their original paths. No database migration is needed.

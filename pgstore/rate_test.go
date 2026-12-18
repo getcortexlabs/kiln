@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/getcortexlabs/kiln"
+	"github.com/getcortexlabs/kiln/pgstore"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/rafaelaugustos/kiln"
-	"github.com/rafaelaugustos/kiln/pgstore"
 )
 
 type ping struct{ N int }

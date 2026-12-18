@@ -6,7 +6,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const sqlClaimed = `SELECT 1 FROM {p}jobs WHERE id = ? AND claim = ? AND state = 'processing'`

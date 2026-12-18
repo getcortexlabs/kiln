@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 // Job is a job as its handler receives it, with the args decoded into Args. The fields are a copy:

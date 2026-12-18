@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/getcortexlabs/kiln/driver"
 	"github.com/jackc/pgx/v5"
-	"github.com/rafaelaugustos/kiln/driver"
 )
 
 func blocked(t *testing.T, s *Store, tx pgx.Tx) {

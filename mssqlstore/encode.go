@@ -9,8 +9,8 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/getcortexlabs/kiln/driver"
 	"github.com/golang-sql/civil"
-	"github.com/rafaelaugustos/kiln/driver"
 )
 
 const (

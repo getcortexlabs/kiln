@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"iter"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 func appendEvents(b []byte, events []driver.Event) ([]byte, error) {

@@ -1,11 +1,11 @@
-module github.com/rafaelaugustos/kiln/kilnotel
+module github.com/getcortexlabs/kiln/kilnotel
 
 go 1.27.0
 
 toolchain go1.27.1
 
 require (
-	github.com/rafaelaugustos/kiln v1.2.0
+	github.com/getcortexlabs/kiln v1.3.0
 	go.opentelemetry.io/otel v1.46.0
 	go.opentelemetry.io/otel/metric v1.46.0
 	go.opentelemetry.io/otel/sdk v1.46.0
@@ -22,4 +22,4 @@ require (
 	golang.org/x/sys v0.47.0 // indirect
 )
 
-replace github.com/rafaelaugustos/kiln => ../
+replace github.com/getcortexlabs/kiln => ../

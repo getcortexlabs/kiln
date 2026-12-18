@@ -6,10 +6,10 @@ import (
 	"math/rand/v2"
 	"testing"
 
+	"github.com/getcortexlabs/kiln/driver"
+	"github.com/getcortexlabs/kiln/drivertest"
+	"github.com/getcortexlabs/kiln/pgstore"
 	"github.com/jackc/pgx/v5/stdlib"
-	"github.com/rafaelaugustos/kiln/driver"
-	"github.com/rafaelaugustos/kiln/drivertest"
-	"github.com/rafaelaugustos/kiln/pgstore"
 )
 
 func TestOutbox(t *testing.T) {

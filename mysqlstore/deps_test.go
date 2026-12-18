@@ -6,7 +6,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 func after(on driver.Mask, ids ...int64) func(*driver.InsertParams) {

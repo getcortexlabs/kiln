@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rafaelaugustos/kiln"
-	"github.com/rafaelaugustos/kiln/driver"
-	"github.com/rafaelaugustos/kiln/memstore"
+	"github.com/getcortexlabs/kiln"
+	"github.com/getcortexlabs/kiln/driver"
+	"github.com/getcortexlabs/kiln/memstore"
 )
 
 type email struct {

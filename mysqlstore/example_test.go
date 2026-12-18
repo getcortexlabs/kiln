@@ -5,8 +5,8 @@ import (
 	"database/sql"
 	"log"
 
-	"github.com/rafaelaugustos/kiln"
-	"github.com/rafaelaugustos/kiln/mysqlstore"
+	"github.com/getcortexlabs/kiln"
+	"github.com/getcortexlabs/kiln/mysqlstore"
 )
 
 type SendReceipt struct {

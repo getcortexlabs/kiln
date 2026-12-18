@@ -1,6 +1,6 @@
 package kiln
 
-import "github.com/rafaelaugustos/kiln/driver"
+import "github.com/getcortexlabs/kiln/driver"
 
 type (
 	// State is the state of a job. The package documentation describes how jobs move between

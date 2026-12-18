@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const chunk = 1000

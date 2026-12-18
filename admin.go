@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 // Delete deletes the jobs with the given ids and returns how many it affected. A running job has

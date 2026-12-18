@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <a href="https://pkg.go.dev/github.com/rafaelaugustos/kiln"><img src="https://pkg.go.dev/badge/github.com/rafaelaugustos/kiln.svg" alt="Go Reference"></a>
-  <a href="https://github.com/rafaelaugustos/kiln/actions/workflows/ci.yml"><img src="https://github.com/rafaelaugustos/kiln/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://codecov.io/gh/rafaelaugustos/kiln"><img src="https://codecov.io/gh/rafaelaugustos/kiln/graph/badge.svg" alt="Coverage"></a>
-  <a href="https://github.com/rafaelaugustos/kiln/releases"><img src="https://img.shields.io/github/v/release/rafaelaugustos/kiln" alt="Latest release"></a>
+  <a href="https://pkg.go.dev/github.com/getcortexlabs/kiln"><img src="https://pkg.go.dev/badge/github.com/getcortexlabs/kiln.svg" alt="Go Reference"></a>
+  <a href="https://github.com/getcortexlabs/kiln/actions/workflows/ci.yml"><img src="https://github.com/getcortexlabs/kiln/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://codecov.io/gh/getcortexlabs/kiln"><img src="https://codecov.io/gh/getcortexlabs/kiln/graph/badge.svg" alt="Coverage"></a>
+  <a href="https://github.com/getcortexlabs/kiln/releases"><img src="https://img.shields.io/github/v/release/getcortexlabs/kiln" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
@@ -69,7 +69,7 @@ kiln needs Go 1.27 or later.
 ### With SQLite, nothing to install
 
 ```
-go get github.com/rafaelaugustos/kiln github.com/rafaelaugustos/kiln/sqlitestore modernc.org/sqlite
+go get github.com/getcortexlabs/kiln github.com/getcortexlabs/kiln/sqlitestore modernc.org/sqlite
 ```
 
 ```go
@@ -82,8 +82,8 @@ import (
 	"os"
 	"os/signal"
 
-	"github.com/rafaelaugustos/kiln"
-	"github.com/rafaelaugustos/kiln/sqlitestore"
+	"github.com/getcortexlabs/kiln"
+	"github.com/getcortexlabs/kiln/sqlitestore"
 	_ "modernc.org/sqlite"
 )
 
@@ -137,11 +137,11 @@ file for the next run.
 
 ```
 docker run -d --name kiln-postgres -p 5432:5432 -e POSTGRES_PASSWORD=kiln postgres:17
-go get github.com/rafaelaugustos/kiln/pgstore
+go get github.com/getcortexlabs/kiln/pgstore
 ```
 
 Swap the store and keep the rest of the program, importing `github.com/jackc/pgx/v5/pgxpool` and
-`github.com/rafaelaugustos/kiln/pgstore` in place of the SQLite packages:
+`github.com/getcortexlabs/kiln/pgstore` in place of the SQLite packages:
 
 ```go
 pool, err := pgxpool.New(ctx, "postgres://postgres:kiln@localhost:5432/postgres")
@@ -587,7 +587,7 @@ held.
 
 ## Documentation
 
-- [API reference](https://pkg.go.dev/github.com/rafaelaugustos/kiln) on pkg.go.dev
+- [API reference](https://pkg.go.dev/github.com/getcortexlabs/kiln) on pkg.go.dev
 - [The documentation site](https://kiln.rafaelaugusto.dev/), with everything below
 - [Storage backends](docs/backends.md): what each database needs, wakeups and the Redis bus
 - [Where jobs live](docs/placement.md): your database, Redis, or both through an outbox

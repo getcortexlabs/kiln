@@ -4,9 +4,9 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/rafaelaugustos/kiln"
-	"github.com/rafaelaugustos/kiln/dashboard"
-	"github.com/rafaelaugustos/kiln/memstore"
+	"github.com/getcortexlabs/kiln"
+	"github.com/getcortexlabs/kiln/dashboard"
+	"github.com/getcortexlabs/kiln/memstore"
 )
 
 func ExampleNew() {

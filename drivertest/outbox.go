@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 // OutboxHarness is an outbox under test, as [RunOutbox] takes it: the outbox, and a way to open

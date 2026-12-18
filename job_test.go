@@ -6,7 +6,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/rafaelaugustos/kiln/memstore"
+	"github.com/getcortexlabs/kiln/memstore"
 )
 
 func TestJobParentOutputs(t *testing.T) {

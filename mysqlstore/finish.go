@@ -8,7 +8,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 const sqlLockRunning = `SELECT UTC_TIMESTAMP(6), j.id, j.claim, j.attempt, j.queue, COALESCE(j.server, ''),

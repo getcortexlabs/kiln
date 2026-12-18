@@ -5,7 +5,7 @@ A store keeps kiln's jobs in a database. Each store in this repository is a pack
 keys and limits behave the same on each one. A new store gets that behaviour the same way: implement the
 interface, then make `drivertest.Run` pass.
 
-The [driver package documentation](https://pkg.go.dev/github.com/rafaelaugustos/kiln/driver) is the
+The [driver package documentation](https://pkg.go.dev/github.com/getcortexlabs/kiln/driver) is the
 contract. Its overview explains states, claims, limits and rates; each method's documentation spells out
 what that method must do.
 

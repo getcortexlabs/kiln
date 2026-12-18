@@ -1,6 +1,6 @@
 # mssqlstore
 
-SQL Server 2019+ and Azure SQL storage for [kiln](https://github.com/rafaelaugustos/kiln), on any `*sql.DB`
+SQL Server 2019+ and Azure SQL storage for [kiln](https://github.com/getcortexlabs/kiln), on any `*sql.DB`
 opened with `github.com/microsoft/go-mssqldb`.
 
 ```go

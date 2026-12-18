@@ -1,6 +1,6 @@
 # pgstore
 
-PostgreSQL storage for [kiln](https://github.com/rafaelaugustos/kiln), built on pgx v5.
+PostgreSQL storage for [kiln](https://github.com/getcortexlabs/kiln), built on pgx v5.
 
 ```go
 pool, err := pgxpool.New(ctx, "postgres://user:pass@localhost:5432/app")

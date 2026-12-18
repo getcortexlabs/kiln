@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/getcortexlabs/kiln/driver"
 	"github.com/jackc/pgx/v5"
-	"github.com/rafaelaugustos/kiln/driver"
 )
 
 // Subscribe listens on the store's notification channels over a connection of its own, outside

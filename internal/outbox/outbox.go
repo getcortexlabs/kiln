@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 type Carrier interface {

@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
-	"github.com/rafaelaugustos/kiln/drivertest"
-	"github.com/rafaelaugustos/kiln/redisstore"
+	"github.com/getcortexlabs/kiln/driver"
+	"github.com/getcortexlabs/kiln/drivertest"
+	"github.com/getcortexlabs/kiln/redisstore"
 )
 
 func job(queue, kind string, priority int16) driver.InsertParams {

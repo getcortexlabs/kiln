@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 // Due returns up to limit recurring jobs that are not paused and whose next run has come, the

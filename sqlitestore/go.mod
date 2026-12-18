@@ -1,11 +1,11 @@
-module github.com/rafaelaugustos/kiln/sqlitestore
+module github.com/getcortexlabs/kiln/sqlitestore
 
 go 1.27.0
 
 toolchain go1.27.1
 
 require (
-	github.com/rafaelaugustos/kiln v1.2.0
+	github.com/getcortexlabs/kiln v1.3.0
 	modernc.org/sqlite v1.59.0
 )
 
@@ -21,4 +21,4 @@ require (
 	modernc.org/memory v1.12.1 // indirect
 )
 
-replace github.com/rafaelaugustos/kiln => ../
+replace github.com/getcortexlabs/kiln => ../

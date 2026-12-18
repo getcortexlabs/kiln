@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 var errNoBus = fmt.Errorf("kiln: subscribe: no bus configured: %w", errors.ErrUnsupported)

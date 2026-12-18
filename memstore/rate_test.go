@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/driver"
+	"github.com/getcortexlabs/kiln/driver"
 )
 
 func rated(key string, n int, per time.Duration, burst int) opt {

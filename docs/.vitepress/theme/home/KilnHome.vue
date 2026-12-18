@@ -11,9 +11,9 @@ import Star from './Star.vue'
 const { lang, theme } = useData()
 const t = computed(() => copyFor(lang.value))
 const to = (path: string) => withBase(`${t.value.base}${path}`)
-const repo = 'https://github.com/rafaelaugustos/kiln'
-const install = 'go get github.com/rafaelaugustos/kiln'
-const shots = 'https://raw.githubusercontent.com/rafaelaugustos/kiln/main/.github'
+const repo = 'https://github.com/getcortexlabs/kiln'
+const install = 'go get github.com/getcortexlabs/kiln'
+const shots = 'https://raw.githubusercontent.com/getcortexlabs/kiln/main/.github'
 const users = [
   { name: 'Sodexo', href: 'https://www.sodexo.com' },
   { name: 'Zeep Labs', href: 'https://github.com/zeeplabs' },

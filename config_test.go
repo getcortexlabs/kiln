@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rafaelaugustos/kiln/memstore"
+	"github.com/getcortexlabs/kiln/memstore"
 )
 
 func TestServerConfig(t *testing.T) {

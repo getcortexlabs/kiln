@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/rafaelaugustos/kiln"
-	"github.com/rafaelaugustos/kiln/driver"
-	"github.com/rafaelaugustos/kiln/internal/testhook"
+	"github.com/getcortexlabs/kiln"
+	"github.com/getcortexlabs/kiln/driver"
+	"github.com/getcortexlabs/kiln/internal/testhook"
 )
 
 var dispatch = testhook.Dispatch.(func(*kiln.Mux, context.Context, kiln.Args, ...kiln.InsertOption) (driver.Outcome, []string, int, error))
