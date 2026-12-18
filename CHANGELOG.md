@@ -3,7 +3,7 @@
 Every module in this repository (`kiln`, `pgstore`, `mysqlstore`, `mssqlstore`, `sqlitestore`, `redisstore`, `kilnotel`,
 `redisbus`) is released together under the same version. The GitHub releases have the full notes.
 
-## Unreleased
+## v1.2.0 (2026-12-18)
 
 ### Dashboard
 - Preview a job's arguments, attempts and errors from the jobs and retries lists. Use the arrow keys
@@ -13,6 +13,11 @@ Every module in this repository (`kiln`, `pgstore`, `mysqlstore`, `mssqlstore`, 
 - The redesigned interface uses Vue, Mavis components and Jolt animations. It includes light and
   dark themes, keyboard navigation and layouts for small screens.
 - `GET <prefix>/api/overview?detail=1` adds `queue_list`, `server_list` and `kinds` to the summary.
+
+### Upgrading
+- Update every kiln module you use to v1.2.0 together. The Go API and database schemas are unchanged.
+  The dashboard now requires JavaScript in the browser. Go embeds all assets, so deployment still
+  needs only your binary. Use the JSON API for scripts that used to submit HTML forms.
 
 ## v1.1.1 (2026-11-21)
 
