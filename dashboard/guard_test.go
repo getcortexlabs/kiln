@@ -3,7 +3,8 @@ package dashboard
 import (
 	"bytes"
 	"net/http"
-	"net/url"
+	"os"
+	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
@@ -46,11 +47,35 @@ func TestHeaders(t *testing.T) {
 		if res.hdr.Get("Content-Security-Policy") == "" || res.hdr.Get("X-Content-Type-Options") != "nosniff" {
 			t.Errorf("%s: missing security headers", m[1])
 		}
-		for _, bad := range []string{"innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval("} {
-			if strings.Contains(res.body, bad) {
-				t.Errorf("%s uses %s", m[1], bad)
+	}
+	for name, file := range files {
+		if file.typ == "" || len(file.body) == 0 {
+			t.Errorf("missing type or data for %s", name)
+		}
+	}
+	if icon := get(h, "/assets/"+built.icon); icon.hdr.Get("Content-Type") != "image/svg+xml" {
+		t.Errorf("favicon %s: unexpected type %q", built.icon, icon.hdr.Get("Content-Type"))
+	}
+	err := filepath.WalkDir("ui/src", func(path string, entry os.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if ext := filepath.Ext(path); ext != ".vue" && ext != ".ts" {
+			return nil
+		}
+		body, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		for _, bad := range []string{"v-html", "innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval("} {
+			if strings.Contains(string(body), bad) {
+				t.Errorf("%s uses %s", path, bad)
 			}
 		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
 	}
 	if res := get(h, "/assets/app.css"); res.code != http.StatusNotFound {
 		t.Errorf("unhashed asset: %d", res.code)
@@ -61,7 +86,7 @@ func TestDenied(t *testing.T) {
 	t.Parallel()
 	f := seed(t)
 	h := New(f.c, Options{Authorize: grant(Denied)})
-	for _, path := range []string{"/", "/jobs/failed", "/jobs/1", "/retries", "/recurring", "/queues", "/servers", "/batches", "/api/overview", "/api/jobs/failed", "/assets/" + assets["app.css"], "/nope"} {
+	for _, path := range []string{"/", "/jobs/failed", "/jobs/1", "/retries", "/recurring", "/queues", "/servers", "/batches", "/api/overview", "/api/jobs/failed", "/assets/" + built.styles[0], "/nope"} {
 		if res := get(h, path); res.code != http.StatusForbidden {
 			t.Errorf("GET %s: %d", path, res.code)
 		}
@@ -84,7 +109,7 @@ func TestMutationGuards(t *testing.T) {
 	ro := New(f.c, Options{Authorize: grant(ReadOnly)})
 	rw := New(f.c, Options{Authorize: grant(ReadWrite)})
 	id := strconv.FormatInt(f.failed, 10)
-	post := "/jobs/" + id + "/requeue"
+	post := "/api/jobs/" + id + "/requeue"
 	body := `{"ids":[` + id + `]}`
 	tests := []struct {
 		name string
@@ -108,10 +133,10 @@ func TestMutationGuards(t *testing.T) {
 		{"json as form", func() response {
 			return postJSON(rw, "/api/jobs/requeue", body, "Content-Type", "application/x-www-form-urlencoded")
 		}, http.StatusUnsupportedMediaType},
-		{"get on form action", func() response { return get(rw, post) }, http.StatusMethodNotAllowed},
+		{"get on job action", func() response { return get(rw, post) }, http.StatusMethodNotAllowed},
 		{"get on json action", func() response { return get(rw, "/api/queues/mailers/pause") }, http.StatusMethodNotAllowed},
 		{"put", func() response {
-			return do(rw, http.MethodPut, "/api"+post, strings.NewReader("{}"), "Content-Type", "application/json")
+			return do(rw, http.MethodPut, post, strings.NewReader("{}"), "Content-Type", "application/json")
 		}, http.StatusMethodNotAllowed},
 	}
 	for _, tt := range tests {
@@ -122,7 +147,7 @@ func TestMutationGuards(t *testing.T) {
 	if f.state(f.failed) != driver.Failed {
 		t.Error("rejected request changed state")
 	}
-	if res := form(rw, post, nil, "Sec-Fetch-Site", "", "Origin", ""); res.code != http.StatusSeeOther {
+	if res := postJSON(rw, post, "", "Sec-Fetch-Site", "", "Origin", ""); res.code != http.StatusOK {
 		t.Errorf("non-browser client: %d", res.code)
 	}
 }
@@ -154,38 +179,28 @@ func TestActions(t *testing.T) {
 	h := New(f.c, Options{Authorize: grant(ReadWrite)})
 	str := func(n int64) string { return strconv.FormatInt(n, 10) }
 
-	res := form(h, "/jobs/"+str(f.failed)+"/requeue", nil)
-	if res.code != http.StatusSeeOther || res.hdr.Get("Location") != "/jobs/"+str(f.failed)+"?done=requeued&n=1" {
-		t.Fatalf("requeue: %d %q", res.code, res.hdr.Get("Location"))
+	res := postJSON(h, "/api/jobs/"+str(f.failed)+"/requeue", "")
+	if res.code != http.StatusOK || strings.TrimSpace(res.body) != `{"count":1}` {
+		t.Fatalf("requeue: %d %s", res.code, res.body)
 	}
 	if s := f.state(f.failed); s != driver.Enqueued {
 		t.Fatalf("requeued job is %s", s)
 	}
-	if res := get(h, res.hdr.Get("Location")); !strings.Contains(res.body, "Requeued 1 job") {
-		t.Error("missing flash")
+	res = postJSON(h, "/api/jobs/delete", `{"ids":[`+str(f.enqueued)+`],"state":"enqueued","queue":"mailers"}`)
+	if res.code != http.StatusOK || strings.TrimSpace(res.body) != `{"count":1}` || f.state(f.enqueued) != driver.Deleted {
+		t.Fatalf("bulk delete: %d %s", res.code, res.body)
 	}
-
-	res = form(h, "/jobs/delete", url.Values{"id": {str(f.enqueued)}, "state": {"enqueued"}, "queue": {"mailers"}})
-	if res.code != http.StatusSeeOther || res.hdr.Get("Location") != "/jobs/enqueued?done=deleted&n=1&queue=mailers" {
-		t.Fatalf("bulk delete: %d %q", res.code, res.hdr.Get("Location"))
+	res = postJSON(h, "/api/jobs/requeue", `{"state":"deleted"}`)
+	if res.code != http.StatusOK || strings.TrimSpace(res.body) != `{"count":2}` {
+		t.Fatalf("bulk requeue: %d %s", res.code, res.body)
 	}
-	if s := f.state(f.enqueued); s != driver.Deleted {
-		t.Fatalf("deleted job is %s", s)
+	res = postJSON(h, "/api/jobs/requeue", `{"ids":[`+str(f.retry)+`],"state":"scheduled"}`)
+	if res.code != http.StatusOK || f.state(f.retry) != driver.Enqueued {
+		t.Fatalf("retry now: %d %s", res.code, res.body)
 	}
-
-	res = form(h, "/jobs/requeue", url.Values{"all": {"1"}, "state": {"deleted"}})
-	if res.code != http.StatusSeeOther || res.hdr.Get("Location") != "/jobs/deleted?done=requeued&n=2" {
-		t.Fatalf("requeue all: %d %q", res.code, res.hdr.Get("Location"))
-	}
-
-	res = form(h, "/jobs/requeue", url.Values{"id": {str(f.retry)}, "state": {"scheduled"}, "back": {"retries"}})
-	if res.hdr.Get("Location") != "/retries?done=requeued&n=1" || f.state(f.retry) != driver.Enqueued {
-		t.Fatalf("retry now: %q %s", res.hdr.Get("Location"), f.state(f.retry))
-	}
-
-	res = form(h, "/jobs/requeue", url.Values{"state": {"https://evil.example"}})
-	if loc := res.hdr.Get("Location"); loc != "/jobs/enqueued?done=requeued&n=0" {
-		t.Fatalf("redirect escaped fixed paths: %q", loc)
+	res = postJSON(h, "/api/jobs/requeue", `{"state":"https://evil.example"}`)
+	if res.code != http.StatusBadRequest || res.hdr.Get("Location") != "" {
+		t.Fatalf("invalid state: %d", res.code)
 	}
 
 	res = postJSON(h, "/api/jobs/delete", `{"ids":[`+str(f.scheduled)+`]}`)
@@ -213,22 +228,15 @@ func TestActions(t *testing.T) {
 	if res.code != http.StatusOK || !strings.HasPrefix(res.body, `{"id":`) {
 		t.Fatalf("trigger: %d %s", res.code, res.body)
 	}
-	res = form(h, "/recurring/nightly/pause", nil)
-	if res.hdr.Get("Location") != "/recurring?done=recurring-paused&n=0" {
-		t.Fatalf("pause recurring: %q", res.hdr.Get("Location"))
+	res = postJSON(h, "/api/recurring/nightly/pause", "")
+	if res.code != http.StatusNoContent {
+		t.Fatalf("pause recurring: %d %s", res.code, res.body)
 	}
 	if r, _ := f.store.Recurring(t.Context(), "nightly"); !r.Paused {
 		t.Error("recurring not paused")
 	}
 	if res := postJSON(h, "/api/recurring/nightly/resume", ""); res.code != http.StatusNoContent {
 		t.Errorf("resume recurring: %d", res.code)
-	}
-	res = form(h, "/recurring/nightly/trigger", nil)
-	if loc := res.hdr.Get("Location"); !strings.HasPrefix(loc, "/recurring?done=triggered&n=") {
-		t.Fatalf("trigger form: %q", loc)
-	}
-	if res := get(h, res.hdr.Get("Location")); !strings.Contains(res.body, "View job") {
-		t.Error("trigger flash lacks job link")
 	}
 	if res := postJSON(h, "/api/recurring/nightly/remove", ""); res.code != http.StatusNoContent {
 		t.Errorf("remove recurring: %d", res.code)

@@ -4,7 +4,7 @@ import (
 	"context"
 	"net/http"
 	"strconv"
-	"strings"
+
 	"testing"
 
 	"github.com/rafaelaugustos/kiln"
@@ -65,11 +65,8 @@ func TestConsoleAPI(t *testing.T) {
 	}
 
 	page := get(h, "/kiln/jobs/"+strconv.FormatInt(id, 10))
-	for _, want := range []string{`data-console="` + base + `"`, "data-live", "&lt;done&gt;", "data-progress",
-		`width="40%"`} {
-		if !strings.Contains(page.body, want) {
-			t.Errorf("job page lacks %s", want)
-		}
+	if b := readBoot(t, page); !b.Console || b.Prefix != "/kiln" {
+		t.Error("missing console configuration")
 	}
 
 	bare := New(kiln.NewClient(struct{ driver.Store }{s}), Options{Authorize: grant(ReadOnly)})
@@ -77,7 +74,7 @@ func TestConsoleAPI(t *testing.T) {
 		t.Errorf("logs of a store without a console: %d", res.code)
 	}
 	if page := get(bare, "/jobs/"+strconv.FormatInt(id, 10)); page.code != http.StatusOK ||
-		strings.Contains(page.body, "data-console") {
+		readBoot(t, page).Console {
 		t.Errorf("job page of a store without a console: %d %s", page.code, page.body)
 	}
 }

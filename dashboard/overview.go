@@ -11,8 +11,6 @@ import (
 	"github.com/rafaelaugustos/kiln/driver"
 )
 
-const countCap = 100000
-
 type counts struct {
 	Awaiting   int64 `json:"awaiting"`
 	Scheduled  int64 `json:"scheduled"`
@@ -24,32 +22,6 @@ type counts struct {
 	Succeeded  int64 `json:"succeeded"`
 	Deleted    int64 `json:"deleted"`
 	Capped     bool  `json:"capped"`
-}
-
-func (c *counts) of(s driver.State) int64 {
-	switch s {
-	case driver.Awaiting:
-		return c.Awaiting
-	case driver.Scheduled:
-		return c.Scheduled
-	case driver.Throttled:
-		return c.Throttled
-	case driver.Enqueued:
-		return c.Enqueued
-	case driver.Processing:
-		return c.Processing
-	case driver.Failed:
-		return c.Failed
-	case driver.Succeeded:
-		return c.Succeeded
-	case driver.Deleted:
-		return c.Deleted
-	}
-	return 0
-}
-
-func (c *counts) capped(n int64) bool {
-	return c.Capped && n >= countCap
 }
 
 type snapshot struct {
@@ -64,20 +36,6 @@ type snapshot struct {
 	queues  []driver.QueueInfo
 	servers []driver.ServerInfo
 	kinds   []string
-}
-
-func (s *snapshot) count(key string) int64 {
-	switch key {
-	case "retries":
-		return s.Counts.Retries
-	case "recurring":
-		return int64(s.Recurring)
-	case "queues":
-		return int64(s.Queues)
-	case "servers":
-		return int64(s.Servers)
-	}
-	return s.Counts.of(driver.State(key))
 }
 
 func (h *handler) loadOverview(ctx context.Context) (*snapshot, error) {
@@ -121,125 +79,34 @@ func (h *handler) loadOverview(ctx context.Context) (*snapshot, error) {
 			s.Paused++
 		}
 	}
-	s.kinds = slices.Sorted(maps.Keys(kinds))
+	s.kinds = slices.AppendSeq(make([]string, 0, len(kinds)), maps.Keys(kinds))
+	slices.Sort(s.kinds)
 	return s, nil
 }
 
-type stat struct {
-	Key    string
-	Label  string
-	Note   string
-	State  driver.State
-	N      int64
-	Capped bool
-	URL    string
-	Sub    *stat
-}
-
-type stage struct {
-	Label string
-	Stats []stat
-}
-
-type overviewPage struct {
+type overviewDetail struct {
 	*snapshot
-	Mood       string
-	Heat       string
-	Load       float64
-	Stages     []stage
-	QueueRows  []queueView
-	ServerRows []serverView
-}
-
-func (p *overviewPage) Stat(key string) stat {
-	for _, g := range p.Stages {
-		for _, s := range g.Stats {
-			if s.Key == key {
-				return s
-			}
-		}
-	}
-	return stat{}
-}
-
-func mood(s *snapshot) string {
-	switch {
-	case s.Servers == 0 && s.Counts == (counts{}):
-		return "fresh"
-	case s.Servers == 0:
-		return "cold"
-	case s.Counts.Failed > 0:
-		return "failed"
-	case s.Counts.Processing > 0:
-		return "busy"
-	case s.Counts.Enqueued > 0:
-		return "waiting"
-	}
-	return "idle"
-}
-
-func heat(s *snapshot) string {
-	switch {
-	case s.Servers == 0:
-		return "off"
-	case s.Running == 0 || s.Workers == 0:
-		return "idle"
-	case s.Running*3 < s.Workers:
-		return "low"
-	case s.Running*3 < s.Workers*2:
-		return "mid"
-	}
-	return "high"
+	Kinds      []string     `json:"kinds"`
+	QueueList  []queueView  `json:"queue_list"`
+	ServerList []serverView `json:"server_list"`
 }
 
 func (h *handler) overview(w http.ResponseWriter, r *http.Request) {
 	s, err := h.stats.get(r.Context())
 	if err != nil {
-		h.fail(w, r, err)
+		fail(w, err)
 		return
 	}
-	if isAPI(r) {
+	if r.URL.Query().Get("detail") != "1" {
 		writeJSON(w, http.StatusOK, s)
 		return
 	}
-	c := &s.Counts
-	state := func(st driver.State, note string) stat {
-		n := c.of(st)
-		return stat{Key: string(st), Label: "state." + string(st), Note: note, State: st, N: n, Capped: c.capped(n), URL: h.link("/jobs/", st)}
-	}
-	scheduled := state(driver.Scheduled, "")
-	scheduled.Sub = &stat{Key: "retries", Label: "stat.retrying", N: c.Retries, Capped: c.capped(c.Retries), URL: h.link("/retries")}
-	succeeded := state(driver.Succeeded, "stat.total")
-	succeeded.Capped = false
-	deleted := state(driver.Deleted, "stat.total")
-	deleted.Capped = false
-	p := &overviewPage{
-		snapshot: s,
-		Mood:     mood(s),
-		Heat:     heat(s),
-		Stages: []stage{
-			{Label: "stage.held", Stats: []stat{
-				state(driver.Awaiting, "stat.awaiting"),
-				scheduled,
-				state(driver.Throttled, "stat.throttled"),
-			}},
-			{Label: "stage.active", Stats: []stat{
-				state(driver.Enqueued, "stat.enqueued"),
-				state(driver.Processing, "stat.processing"),
-			}},
-			{Label: "stage.outcomes", Stats: []stat{
-				succeeded,
-				state(driver.Failed, "stat.failed"),
-				deleted,
-			}},
-		},
-		QueueRows:  queueViews(s.queues),
-		ServerRows: serverViews(s.servers),
-	}
-	if s.Workers > 0 {
-		p.Load = min(float64(s.Running)/float64(s.Workers)*100, 100)
-	}
-	h.render(w, r, http.StatusOK, "overview", p)
+	writeJSON(w, http.StatusOK, &overviewDetail{
+		snapshot:   s,
+		Kinds:      s.kinds,
+		QueueList:  queueViews(s.queues),
+		ServerList: serverViews(s.servers),
+	})
 }
 
 type chart struct {
@@ -291,12 +158,12 @@ func (h *handler) series(w http.ResponseWriter, r *http.Request) {
 	case "24h":
 		m = h.day
 	default:
-		h.fail(w, r, fmt.Errorf("%w: range %q", driver.ErrInvalid, v))
+		fail(w, fmt.Errorf("%w: range %q", driver.ErrInvalid, v))
 		return
 	}
 	c, err := m.get(r.Context())
 	if err != nil {
-		h.fail(w, r, err)
+		fail(w, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, c)

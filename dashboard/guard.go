@@ -17,18 +17,16 @@ func secure(h http.Header) {
 	h.Set("Cache-Control", "no-store")
 }
 
-func guard(r *http.Request, a Access, api bool) int {
+func guard(r *http.Request, a Access) int {
 	if a != ReadWrite {
 		return http.StatusForbidden
 	}
 	if !sameOrigin(r) {
 		return http.StatusForbidden
 	}
-	if api {
-		t, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
-		if err != nil || t != "application/json" {
-			return http.StatusUnsupportedMediaType
-		}
+	t, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
+	if err != nil || t != "application/json" {
+		return http.StatusUnsupportedMediaType
 	}
 	return 0
 }

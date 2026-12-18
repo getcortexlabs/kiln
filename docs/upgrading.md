@@ -46,3 +46,7 @@ are the outboxes of `pgstore` and `mysqlstore`, which create two tables of their
 
 v1.1.1 has no schema or API changes. `pgstore` now builds with pgx v5.12 and later and requires at least
 v5.12.0, the pgx release with two security fixes.
+
+v1.2.0 keeps the Go API and database schemas unchanged. Update all kiln modules together. The dashboard
+now requires JavaScript in the browser. The Go binary includes the compiled assets. If you scripted the
+old HTML forms, switch to JSON requests under `<prefix>/api/...`. Existing JSON clients keep working.

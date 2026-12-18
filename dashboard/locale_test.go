@@ -7,12 +7,12 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"path/filepath"
 	"regexp"
 	"slices"
 	"strconv"
 	"strings"
 	"testing"
-	"time"
 
 	"github.com/rafaelaugustos/kiln"
 	"github.com/rafaelaugustos/kiln/driver"
@@ -42,10 +42,8 @@ func catalogs(t *testing.T) map[string]map[string]string {
 
 func placeholders(s string) []string {
 	var out []string
-	for _, p := range compile(s) {
-		if p.Arg != "" {
-			out = append(out, p.Arg)
-		}
+	for _, p := range regexp.MustCompile(`\{(\w+)\}`).FindAllStringSubmatch(s, -1) {
+		out = append(out, p[1])
 	}
 	slices.Sort(out)
 	return slices.Compact(out)
@@ -88,7 +86,7 @@ func TestCatalogs(t *testing.T) {
 				t.Errorf("%s: %s is not in en", tag, k)
 			}
 		}
-		if lc := match(tag); lc == nil || lc.Tag != tag || lc.Name != c["lang.name"] {
+		if lc := match(tag); lc == nil || lc.Tag != tag || lc.text["lang.name"] != c["lang.name"] {
 			t.Errorf("%s: not loaded", tag)
 		}
 	}
@@ -115,23 +113,6 @@ func TestCatalogKeysUsed(t *testing.T) {
 		t.Errorf("%s uses %s, which is not in the catalogs", where, key)
 	}
 
-	tmplKey := regexp.MustCompile(`\b(t|tn|parts) "([^"]+)"`)
-	files, err := fs.Glob(templateFS, "templates/*.html")
-	if err != nil || len(files) == 0 {
-		t.Fatalf("templates: %v", err)
-	}
-	for _, f := range files {
-		b, _ := templateFS.ReadFile(f)
-		for _, m := range tmplKey.FindAllStringSubmatch(string(b), -1) {
-			if m[1] == "tn" {
-				has(f, m[2]+".one")
-				has(f, m[2]+".other")
-			} else {
-				has(f, m[2])
-			}
-		}
-	}
-
 	goKey := regexp.MustCompile(`"([a-z]+(?:\.[a-z0-9_]+)+)"`)
 	entries, err := os.ReadDir(".")
 	if err != nil {
@@ -152,47 +133,38 @@ func TestCatalogKeysUsed(t *testing.T) {
 			}
 		}
 	}
-	for _, s := range tabOrder {
+	for _, s := range driver.States {
 		has("label", "state."+string(s))
 		has("label", "state."+string(s)+".jobs")
 		has("label", "state."+string(s)+".job")
 	}
 	for _, code := range []int{http.StatusBadRequest, http.StatusNotFound, http.StatusConflict, http.StatusInternalServerError} {
-		has("error.html", "status."+strconv.Itoa(code))
+		has("LoadState.vue", "status."+strconv.Itoa(code))
 	}
-	for i := 1; i <= 12; i++ {
-		has("stamp", "month."+strconv.Itoa(i))
-	}
-
-	script := make(map[string]bool)
-	for _, keys := range scriptKeys {
-		for _, k := range keys {
-			has("scriptKeys", k)
-			script[k] = true
+	literal := regexp.MustCompile(`(?:^|[^.a-zA-Z0-9_])(t|plural|split)\('([^']+)'\s*[,)]`)
+	err = filepath.WalkDir("ui/src", func(path string, entry fs.DirEntry, err error) error {
+		if err != nil {
+			return err
 		}
-	}
-	js, err := os.ReadFile("assets/app.js")
+		if ext := filepath.Ext(path); ext != ".ts" && ext != ".vue" {
+			return nil
+		}
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		for _, m := range literal.FindAllStringSubmatch(string(data), -1) {
+			if m[1] == "plural" {
+				has(path, m[2]+".one")
+				has(path, m[2]+".other")
+			} else {
+				has(path, m[2])
+			}
+		}
+		return nil
+	})
 	if err != nil {
 		t.Fatal(err)
-	}
-	used := []string{"quip.fresh", "quip.cold", "quip.failed", "quip.busy", "quip.waiting", "quip.idle", "quip.party"}
-	for _, m := range regexp.MustCompile(`\b(t|plural)\('([^']+)'`).FindAllStringSubmatch(string(js), -1) {
-		if m[1] == "plural" {
-			used = append(used, m[2]+".one", m[2]+".other")
-		} else {
-			used = append(used, m[2])
-		}
-	}
-	for _, k := range used {
-		has("app.js", k)
-		if !script[k] {
-			t.Errorf("app.js uses %s, which no page sends", k)
-		}
-	}
-	for k := range script {
-		if !slices.Contains(used, k) {
-			t.Errorf("pages send %s, which app.js does not use", k)
-		}
 	}
 }
 
@@ -284,12 +256,9 @@ func TestLanguagePicker(t *testing.T) {
 		}
 
 		page := do(h, http.MethodGet, res.hdr.Get("Location"), nil, "Cookie", "kiln_lang=pt-BR")
-		for _, w := range []string{`<html lang="pt-BR">`, `<form class="lang" method="get"><input type="hidden" name="queue" value="work">`,
-			`<option value="pt-BR" lang="pt-BR" selected>Português (Brasil)</option>`, `<option value="en" lang="en">English</option>`,
-			`<noscript><button class="btn sm" type="submit">Aplicar</button></noscript>`} {
-			if !strings.Contains(page.body, w) {
-				t.Errorf("%q: page lacks %s", prefix, w)
-			}
+		b := readBoot(t, page)
+		if b.Lang != "pt-BR" || b.Text["nav.overview"] != "Visão geral" || !slices.Contains(b.Langs, language{Tag: "en", Name: "English"}) {
+			t.Errorf("wrong language options: %s %+v", b.Lang, b.Langs)
 		}
 
 		res = get(h, prefix+"/?lang=pt")
@@ -311,121 +280,11 @@ func TestPortuguesePages(t *testing.T) {
 	t.Parallel()
 	f := seed(t)
 	h := New(f.c, Options{Authorize: grant(ReadWrite), Language: "pt-BR", Actor: func(*http.Request) string { return "ana" }})
-	id := func(n int64) string { return strconv.FormatInt(n, 10) }
-	tests := []struct {
-		path      string
-		want, not []string
-	}{
-		{"/", []string{`<html lang="pt-BR">`, "<title>Visão geral · kiln</title>", ">Olá, ana<", "Jobs por estado", "Retidos",
-			`data-plural-one="job com falha precisa de atenção"`, ">job com falha precisa de atenção<", ">Falhou<", ">Concluído<",
-			"Vazão", "Nenhum servidor em execução", ">Ao vivo<", ">Visão geral<", ">Retentativas<", ">Lotes<"},
-			[]string{"Overview", "Throughput", "Jobs by state", "Held back", "Live<"}},
-		{"/jobs/failed", []string{"<title>Jobs com falha · kiln</title>", ">Reenfileirar todos<",
-			`data-confirm="Excluir todo job com falha que corresponda aos filtros atuais?"`, `data-confirm="Excluir os jobs selecionados?"`,
-			">Finalizado<", ">Na fila<"}, []string{"Requeue", "Finished"}},
-		{"/jobs/processing", []string{">Cancelar todos<", ">Iniciado<"}, nil},
-		{"/jobs/failed?queue=nope", []string{"Nenhum job com falha corresponde a esses filtros."}, nil},
-		{"/jobs/scheduled?tag=x", []string{"Nenhum job agendado corresponde a esses filtros."}, nil},
-		{"/retries", []string{"<title>Retentativas · kiln</title>", "Próxima tentativa"}, nil},
-		{"/jobs/" + id(f.failed), []string{"<title>Job " + id(f.failed) + " · kiln</title>", ">Jobs com falha</a>",
-			`Job <span class="mono">` + id(f.failed) + `</span> na fila <a href="/jobs/failed?queue=work">work</a> · tentativa 1 de 1`,
-			"Histórico", ">Criado<", `data-confirm="Excluir o job ` + id(f.failed) + `?"`, "<dt>Tentativas</dt><dd class=\"num\">1 de 1</dd>"},
-			[]string{"History", "Created"}},
-		{"/jobs/" + id(f.processing), []string{`data-confirm="Cancelar o job ` + id(f.processing) + `?"`}, nil},
-		{"/jobs/" + id(f.awaiting), []string{"<dt>Aguardando</dt><dd>1 pendente</dd>", "<dt>Pais</dt>"}, nil},
-		{"/queues", []string{"6 filas", ">Pausada<", ">Ativa<", `data-confirm="Pausar a fila mailers? Os workers param de pegar os jobs dela."`}, nil},
-		{"/recurring", []string{"1 agendamento", ">Disparar<", `data-confirm="Remover o job recorrente nightly?"`}, nil},
-		{"/servers", []string{"1 registrado", "Todos os tipos"}, nil},
-		{"/batches", []string{"<title>Lotes · kiln</title>", ">Em andamento<", ">Descrição<"}, nil},
-		{"/batches/" + id(f.batch), []string{"<title>Lote " + id(f.batch) + " · kiln</title>", "0 de 2 jobs concluídos · 0%"}, nil},
-		{"/limits", []string{"<title>Limites · kiln</title>", ">Chave<"}, nil},
-		{"/jobs/" + id(f.failed) + "?done=requeued&n=2", []string{"2 jobs reenfileirados"}, nil},
-		{"/recurring?done=triggered&n=7", []string{"Job 7 enfileirado", ">Ver job<"}, nil},
-	}
-	for _, tt := range tests {
-		res := get(h, tt.path)
-		if res.code != http.StatusOK {
-			t.Fatalf("%s: status %d", tt.path, res.code)
-		}
-		for _, w := range tt.want {
-			if !strings.Contains(res.body, w) {
-				t.Errorf("%s: missing %q", tt.path, w)
-			}
-		}
-		for _, w := range tt.not {
-			if strings.Contains(res.body, w) {
-				t.Errorf("%s: has %q", tt.path, w)
-			}
-		}
-	}
-
-	res := get(h, "/nope")
-	if res.code != http.StatusNotFound {
-		t.Errorf("404: %d", res.code)
-	}
-	if res := get(h, "/jobs/999999"); res.code != http.StatusNotFound || !strings.Contains(res.body, "<h1>Não encontrado</h1>") ||
-		!strings.Contains(res.body, "Voltar para a visão geral") {
-		t.Errorf("error page: %d", res.code)
-	}
-
-	raw := catalogs(t)["pt-BR"]
-	block := regexp.MustCompile(`<script type="application/json" data-text>(.*?)</script>`)
-	for view, path := range map[string]string{"overview": "/", "jobs": "/jobs/failed", "job": "/jobs/" + id(f.failed)} {
-		m := block.FindStringSubmatch(get(h, path).body)
-		if m == nil {
-			t.Fatalf("%s: no text block", path)
-		}
-		var got map[string]string
-		if err := json.Unmarshal([]byte(m[1]), &got); err != nil {
-			t.Fatalf("%s: %v", path, err)
-		}
-		if !slices.Equal(slices.Sorted(maps.Keys(got)), slices.Sorted(slices.Values(scriptKeys[view]))) {
-			t.Errorf("%s: keys %v", path, slices.Sorted(maps.Keys(got)))
-		}
-		for k, v := range got {
-			if v != raw[k] {
-				t.Errorf("%s: %s = %q, want %q", path, k, v, raw[k])
-			}
-		}
-	}
-	if strings.Contains(get(h, "/queues").body, "data-text") {
-		t.Error("queues page sends strings no script uses")
-	}
-}
-
-func TestPortugueseFormat(t *testing.T) {
-	t.Parallel()
-	pt := match("pt-BR")
-	now := time.Now()
-	at := time.Date(2026, time.October, 3, 7, 4, 53, 0, time.UTC)
-	for _, tt := range []struct{ got, want string }{
-		{pt.num(1234567), "1.234.567"},
-		{pt.num(-4200), "-4.200"},
-		{pt.num(999), "999"},
-		{pt.short(167412), "167,4k"},
-		{pt.short(1234567), "1,2M"},
-		{pt.short(99999), "99.999"},
-		{pt.ago(now), "agora"},
-		{pt.ago(now.Add(-3*time.Minute - 10*time.Second)), "há 3min"},
-		{pt.ago(now.Add(-72 * time.Hour)), "há 3d"},
-		{pt.ago(now.Add(12*time.Second + 500*time.Millisecond)), "em 12s"},
-		{pt.dur(2500 * time.Millisecond), "2,5s"},
-		{pt.dur(3*time.Minute + 20*time.Second), "3min 20s"},
-		{pt.dur(2*time.Hour + 5*time.Minute), "2h 5min"},
-		{pt.abs(at), "03/10/2026 07:04:53 UTC"},
-		{pt.stamp(at), "3 out 07:04 UTC"},
-		{english.abs(at), "2026-10-03 07:04:53 UTC"},
-		{english.stamp(at), "Oct 3 07:04 UTC"},
-		{pt.label(driver.Succeeded), "Concluído"},
-		{pt.label(driver.Failed, "jobs"), "Jobs com falha"},
-		{pt.label(driver.Failed, "job"), "com falha"},
-		{pt.plural("flash.deleted", 1), "1 job excluído"},
-		{pt.plural("flash.deleted", 1500), "1.500 jobs excluídos"},
-		{pt.text("job.sub", "id", "7"), "Job 7 na fila {queue}"},
-		{pt.text("nope.nope"), "nope.nope"},
-	} {
-		if tt.got != tt.want {
-			t.Errorf("got %q, want %q", tt.got, tt.want)
+	for _, path := range []string{"/", "/jobs/failed", "/queues", "/recurring", "/servers", "/batches", "/limits", "/retries"} {
+		page := get(h, path)
+		b := readBoot(t, page)
+		if page.code != http.StatusOK || b.Lang != "pt-BR" || !maps.Equal(b.Text, match("pt-BR").text) || !strings.Contains(page.body, "<noscript>"+b.Text["noscript"]+"</noscript>") {
+			t.Errorf("%s: missing Portuguese dashboard data", path)
 		}
 	}
 }

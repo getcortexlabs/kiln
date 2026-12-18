@@ -50,3 +50,8 @@ para a v1.1.0 juntos.
 
 A v1.1.1 não tem mudanças de schema nem de API. O `pgstore` agora compila com o pgx v5.12 ou mais novo e
 exige pelo menos a v5.12.0, a versão do pgx com duas correções de segurança.
+
+A v1.2.0 mantém a API Go e os schemas do banco. Atualize todos os módulos do kiln juntos. O dashboard
+agora requer JavaScript no navegador. O binário Go inclui os arquivos compilados. Se você automatizou o
+envio dos formulários HTML antigos, passe a enviar JSON para `<prefix>/api/...`. Os clientes da API JSON
+continuam funcionando.
