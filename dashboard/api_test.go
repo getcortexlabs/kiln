@@ -83,6 +83,14 @@ func TestAPI(t *testing.T) {
 	if o.Servers != 1 || o.Workers != 4 || o.Running != 1 || o.Recurring != 1 || o.Paused != 1 || o.Queues < 5 {
 		t.Errorf("overview %+v", o)
 	}
+	detail := decodeJSON[struct {
+		Kinds      []string     `json:"kinds"`
+		QueueList  []queueView  `json:"queue_list"`
+		ServerList []serverView `json:"server_list"`
+	}](t, h, "/api/overview?detail=1")
+	if len(detail.ServerList) != o.Servers || len(detail.QueueList) != o.Queues || !slices.Contains(detail.Kinds, "email.send") {
+		t.Errorf("overview detail %+v", detail)
+	}
 
 	failed := decodeJSON[apiPage](t, h, "/api/jobs/failed")
 	if failed.State != "failed" || len(failed.Jobs) != 1 || failed.Next != "" {
@@ -289,7 +297,7 @@ func TestLimitsAPI(t *testing.T) {
 	if res := get(bare, "/api/limits"); res.code != http.StatusNotFound {
 		t.Errorf("limits of a store without LimitReader: %d", res.code)
 	}
-	if res := get(bare, "/queues"); strings.Contains(res.body, `href="/limits"`) {
+	if res := get(bare, "/queues"); readBoot(t, res).Limits {
 		t.Error("nav links to limits for a store without LimitReader")
 	}
 }
@@ -413,9 +421,9 @@ func TestRetriesBeyondScan(t *testing.T) {
 	}
 	want := retrying(t, s, c, 1, time.Hour)
 	h := New(c, Options{Authorize: grant(ReadOnly)})
-	res := get(h, "/retries")
-	if strings.Contains(res.body, "No retries scheduled.") || !strings.Contains(res.body, `rel="next"`) {
-		t.Fatalf("first page claims there are no retries: %d", res.code)
+	first := decodeJSON[apiPage](t, h, "/api/retries")
+	if len(first.Jobs) != 0 || first.Next == "" {
+		t.Fatal("expected an empty page and a cursor")
 	}
 	var got []int64
 	cursor := ""
@@ -497,7 +505,7 @@ func TestRedact(t *testing.T) {
 			t.Errorf("%s leaks the secret", path)
 		}
 	}
-	if res := get(h, "/jobs/"+strconv.FormatInt(f.failed, 10)); !strings.Contains(res.body, "smtp rejected [redacted]") {
+	if res := get(h, "/api/jobs/"+strconv.FormatInt(f.failed, 10)); !strings.Contains(res.body, "smtp rejected [redacted]") {
 		t.Error("error not redacted")
 	}
 	a := decodeJSON[apiJob](t, h, "/api/jobs/"+succeeded)

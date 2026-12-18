@@ -44,7 +44,7 @@ func misfire(m driver.Misfire) string {
 func (h *handler) recurring(w http.ResponseWriter, r *http.Request) {
 	rs, err := h.store.Recurrings(r.Context())
 	if err != nil {
-		h.fail(w, r, err)
+		fail(w, err)
 		return
 	}
 	l := &recurringList{Recurring: make([]recurringView, len(rs))}
@@ -68,7 +68,7 @@ func (h *handler) recurring(w http.ResponseWriter, r *http.Request) {
 			UpdatedAt: rc.UpdatedAt,
 		}
 	}
-	h.show(w, r, "recurring", l)
+	writeJSON(w, http.StatusOK, l)
 }
 
 func (h *handler) recurringAction(w http.ResponseWriter, r *http.Request) {
@@ -90,17 +90,12 @@ func (h *handler) recurringAction(w http.ResponseWriter, r *http.Request) {
 		err = fmt.Errorf("%w: action %q", driver.ErrNotFound, op)
 	}
 	if err != nil {
-		h.fail(w, r, err)
+		fail(w, err)
 		return
 	}
-	switch {
-	case !isAPI(r) && op == "trigger":
-		h.redirect(w, r, "/recurring", done("triggered", job))
-	case !isAPI(r):
-		h.redirect(w, r, "/recurring", done("recurring-"+past[op], 0))
-	case op == "trigger":
+	if op == "trigger" {
 		writeJSON(w, http.StatusOK, map[string]int64{"id": job})
-	default:
-		w.WriteHeader(http.StatusNoContent)
+		return
 	}
+	w.WriteHeader(http.StatusNoContent)
 }

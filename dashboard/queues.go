@@ -3,20 +3,18 @@ package dashboard
 import (
 	"fmt"
 	"net/http"
-	"time"
 
 	"github.com/rafaelaugustos/kiln/driver"
 )
 
 type queueView struct {
-	Name       string        `json:"name"`
-	Paused     bool          `json:"paused"`
-	Enqueued   int64         `json:"enqueued"`
-	Processing int64         `json:"processing"`
-	Scheduled  int64         `json:"scheduled"`
-	Throttled  int64         `json:"throttled"`
-	LatencyMS  int64         `json:"latency_ms"`
-	Latency    time.Duration `json:"-"`
+	Name       string `json:"name"`
+	Paused     bool   `json:"paused"`
+	Enqueued   int64  `json:"enqueued"`
+	Processing int64  `json:"processing"`
+	Scheduled  int64  `json:"scheduled"`
+	Throttled  int64  `json:"throttled"`
+	LatencyMS  int64  `json:"latency_ms"`
 }
 
 type queueList struct {
@@ -34,7 +32,6 @@ func queueViews(qs []driver.QueueInfo) []queueView {
 			Scheduled:  q.Scheduled,
 			Throttled:  q.Throttled,
 			LatencyMS:  q.Latency.Milliseconds(),
-			Latency:    q.Latency,
 		}
 	}
 	return out
@@ -43,10 +40,10 @@ func queueViews(qs []driver.QueueInfo) []queueView {
 func (h *handler) queues(w http.ResponseWriter, r *http.Request) {
 	qs, err := h.store.Queues(r.Context())
 	if err != nil {
-		h.fail(w, r, err)
+		fail(w, err)
 		return
 	}
-	h.show(w, r, "queues", &queueList{Queues: queueViews(qs)})
+	writeJSON(w, http.StatusOK, &queueList{Queues: queueViews(qs)})
 }
 
 func (h *handler) queueAction(w http.ResponseWriter, r *http.Request) {
@@ -61,12 +58,8 @@ func (h *handler) queueAction(w http.ResponseWriter, r *http.Request) {
 		err = fmt.Errorf("%w: action %q", driver.ErrNotFound, op)
 	}
 	if err != nil {
-		h.fail(w, r, err)
+		fail(w, err)
 		return
 	}
-	if isAPI(r) {
-		w.WriteHeader(http.StatusNoContent)
-		return
-	}
-	h.redirect(w, r, "/queues", done("queue-"+past[op], 0))
+	w.WriteHeader(http.StatusNoContent)
 }

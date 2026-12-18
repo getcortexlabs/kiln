@@ -62,6 +62,14 @@ suites can run at the same time against the same containers.
 cd compat && GOWORK=off go test ./...
 ```
 
+## Working on the dashboard
+
+Run `go run ./dashboard/internal/demo` from the repository root to try the embedded dashboard with
+an in-memory store at <http://localhost:8090/kiln/>. To edit the interface, open another terminal
+in `dashboard/ui`, run `npm ci` and then `npm run dev`. Open <http://localhost:5180/kiln/> for live
+updates. Run `npm run build` to type-check and rebuild the embedded assets. Commit `dashboard/dist`
+along with the sources so Go users can build the dashboard without Node.js.
+
 ## Changing how stores behave
 
 `drivertest.Run` is the contract between kiln and its stores, and every store, `memstore` included, runs

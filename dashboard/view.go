@@ -2,7 +2,6 @@ package dashboard
 
 import (
 	"encoding/json"
-	"slices"
 	"time"
 
 	"github.com/rafaelaugustos/kiln/driver"
@@ -37,7 +36,6 @@ type jobView struct {
 	Progress        int             `json:"progress,omitempty"`
 	Output          json.RawMessage `json:"output,omitempty"`
 	History         []entryView     `json:"history,omitempty"`
-	Console         *consoleView    `json:"-"`
 }
 
 type entryView struct {
@@ -130,53 +128,4 @@ func (h *handler) redactText(kind, s string) string {
 		return s
 	}
 	return string(h.opt.Redact(kind, PartError, []byte(s)))
-}
-
-func (v *jobView) Timeline() []entryView {
-	out := make([]entryView, 0, len(v.History)+2)
-	var last driver.State
-	if n := len(v.History); n > 0 {
-		last = v.History[n-1].State
-	}
-	switch {
-	case v.State == driver.Processing:
-		out = append(out, entryView{At: v.AttemptedAt, State: v.State, Attempt: v.Attempt, Server: v.Server})
-	case !v.FinalizedAt.IsZero() && last != v.State:
-		out = append(out, entryView{At: v.FinalizedAt, State: v.State, Attempt: v.Attempt, Server: v.Server})
-	}
-	for _, e := range slices.Backward(v.History) {
-		out = append(out, e)
-	}
-	return append(out, entryView{At: v.CreatedAt})
-}
-
-func (v *jobView) Timeout() time.Duration {
-	return time.Duration(v.TimeoutMS) * time.Millisecond
-}
-
-func (v *jobView) CanRequeue() bool {
-	return requeueable(v.State)
-}
-
-func (v *jobView) CanDelete() bool {
-	return v.State.Live()
-}
-
-func (v *jobView) DeleteLabel() string {
-	return deleteLabel(v.State)
-}
-
-func deleteLabel(s driver.State) string {
-	if s == driver.Processing {
-		return "action.cancel"
-	}
-	return "action.delete"
-}
-
-func requeueable(s driver.State) bool {
-	switch s {
-	case driver.Failed, driver.Scheduled, driver.Succeeded, driver.Deleted:
-		return true
-	}
-	return false
 }

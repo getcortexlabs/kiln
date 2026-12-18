@@ -3,6 +3,17 @@
 Every module in this repository (`kiln`, `pgstore`, `mysqlstore`, `mssqlstore`, `sqlitestore`, `redisstore`, `kilnotel`,
 `redisbus`) is released together under the same version. The GitHub releases have the full notes.
 
+## Unreleased
+
+### Dashboard
+- Preview a job's arguments, attempts and errors from the jobs and retries lists. Use the arrow keys
+  to move between results while the list refreshes.
+- Toggle successes, failures, retries and deletions in the throughput chart and table. Inspect worker
+  occupancy across servers and open a queue's jobs by state.
+- The redesigned interface uses Vue, Mavis components and Jolt animations. It includes light and
+  dark themes, keyboard navigation and layouts for small screens.
+- `GET <prefix>/api/overview?detail=1` adds `queue_list`, `server_list` and `kinds` to the summary.
+
 ## v1.1.1 (2026-11-21)
 
 ### Fixed

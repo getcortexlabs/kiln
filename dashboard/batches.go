@@ -4,17 +4,11 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
-	"net/url"
 	"strconv"
 	"time"
 
 	"github.com/rafaelaugustos/kiln/driver"
 )
-
-var progressOrder = []driver.State{
-	driver.Succeeded, driver.Deleted, driver.Failed, driver.Processing,
-	driver.Enqueued, driver.Scheduled, driver.Throttled, driver.Awaiting,
-}
 
 type batchView struct {
 	ID             int64                  `json:"id"`
@@ -37,19 +31,8 @@ type batchPage struct {
 }
 
 type batchList struct {
-	Batches  []*batchView `json:"batches"`
-	Next     string       `json:"next,omitempty"`
-	Parent   int64        `json:"-"`
-	NextURL  string       `json:"-"`
-	FirstURL string       `json:"-"`
-}
-
-type segment struct {
-	State  driver.State
-	N      int64
-	X      float64
-	W      float64
-	Nested bool
+	Batches []*batchView `json:"batches"`
+	Next    string       `json:"next,omitempty"`
 }
 
 func (h *handler) viewBatch(b *driver.Batch) *batchView {
@@ -76,123 +59,53 @@ func (h *handler) viewBatch(b *driver.Batch) *batchView {
 	return v
 }
 
-func (b *batchView) size() int64 {
-	var n int64
-	for _, c := range b.Counts {
-		n += c
-	}
-	return max(n, b.Total)
-}
-
-func (b *batchView) Done() int64 {
-	return b.Counts[driver.Succeeded] + b.Counts[driver.Deleted]
-}
-
-func (b *batchView) Percent() int {
-	n := b.size() + b.Nested
-	if n == 0 {
-		return 0
-	}
-	return int((b.Done() + b.NestedFinished) * 100 / n)
-}
-
-func (b *batchView) Segments() []segment {
-	n := b.size() + b.Nested
-	if n == 0 {
-		return nil
-	}
-	segs := []segment{{State: driver.Succeeded, N: b.NestedFinished, Nested: true}}
-	for _, s := range progressOrder {
-		segs = append(segs, segment{State: s, N: b.Counts[s]})
-	}
-	segs = append(segs, segment{State: driver.Processing, N: b.Nested - b.NestedFinished, Nested: true})
-	var out []segment
-	x := 0.0
-	for _, sg := range segs {
-		if sg.N <= 0 {
-			continue
-		}
-		sg.X, sg.W = x, float64(sg.N)/float64(n)*100
-		out = append(out, sg)
-		x += sg.W
-	}
-	return out
-}
-
-func (b *batchView) Rows() []segment {
-	var out []segment
-	for _, s := range tabOrder {
-		out = append(out, segment{State: s, N: b.Counts[s]})
-	}
-	return out
-}
-
 func (h *handler) batches(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	limit, err := limitParam(q.Get("limit"))
 	if err != nil {
-		h.fail(w, r, err)
+		fail(w, err)
 		return
 	}
 	parent, err := optID(q.Get("parent"))
 	if err != nil {
-		h.fail(w, r, err)
+		fail(w, err)
 		return
 	}
-	cursor := q.Get("cursor")
-	pg, err := h.store.Batches(r.Context(), driver.BatchQuery{Limit: limit, Cursor: cursor, Parent: parent})
+	pg, err := h.store.Batches(r.Context(), driver.BatchQuery{Limit: limit, Cursor: q.Get("cursor"), Parent: parent})
 	if err != nil {
-		h.fail(w, r, err)
+		fail(w, err)
 		return
 	}
-	l := h.listBatches(pg, parent)
-	if cursor != "" {
-		l.FirstURL = h.link(l.url(""))
-	}
-	h.show(w, r, "batches", l)
+	writeJSON(w, http.StatusOK, h.listBatches(pg))
 }
 
-func (h *handler) listBatches(pg driver.BatchPage, parent int64) *batchList {
-	l := &batchList{Batches: make([]*batchView, len(pg.Batches)), Next: pg.Next, Parent: parent}
+func (h *handler) listBatches(pg driver.BatchPage) *batchList {
+	l := &batchList{Batches: make([]*batchView, len(pg.Batches)), Next: pg.Next}
 	for i := range pg.Batches {
 		l.Batches[i] = h.viewBatch(&pg.Batches[i])
 	}
-	if l.Next != "" {
-		l.NextURL = h.link(l.url(l.Next))
-	}
 	return l
-}
-
-func (l *batchList) url(cursor string) string {
-	q := url.Values{}
-	if l.Parent != 0 {
-		q.Set("parent", strconv.FormatInt(l.Parent, 10))
-	}
-	if cursor != "" {
-		q.Set("cursor", cursor)
-	}
-	return withQuery("/batches", q)
 }
 
 func (h *handler) batch(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	if err != nil || id <= 0 {
-		h.fail(w, r, fmt.Errorf("%w: batch %q", driver.ErrNotFound, r.PathValue("id")))
+		fail(w, fmt.Errorf("%w: batch %q", driver.ErrNotFound, r.PathValue("id")))
 		return
 	}
 	b, err := h.store.Batch(r.Context(), id)
 	if err != nil {
-		h.fail(w, r, err)
+		fail(w, err)
 		return
 	}
 	p := &batchPage{batchView: h.viewBatch(&b)}
 	if b.Nested > 0 {
 		pg, err := h.store.Batches(r.Context(), driver.BatchQuery{Parent: id, Limit: 10})
 		if err != nil {
-			h.fail(w, r, err)
+			fail(w, err)
 			return
 		}
-		p.Children = h.listBatches(pg, id)
+		p.Children = h.listBatches(pg)
 	}
-	h.show(w, r, "batch", p)
+	writeJSON(w, http.StatusOK, p)
 }

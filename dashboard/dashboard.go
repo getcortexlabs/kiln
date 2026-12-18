@@ -2,7 +2,6 @@ package dashboard
 
 import (
 	"context"
-	"html/template"
 	"net"
 	"net/http"
 	"net/netip"
@@ -104,7 +103,6 @@ type handler struct {
 	prefix string
 	lang   *locale
 	mux    http.ServeMux
-	tmpl   map[*locale]map[string]*template.Template
 
 	stats *memo[*snapshot]
 	hour  *memo[*chart]
@@ -137,34 +135,36 @@ func New(c *kiln.Client, o Options) http.Handler {
 	h.day = newMemo(30*time.Second, func(ctx context.Context) (*chart, error) {
 		return h.loadSeries(ctx, 24*time.Hour, 30*time.Minute)
 	})
-	h.tmpl = h.parse()
 	h.routes()
 	return h
 }
 
 func (h *handler) routes() {
 	m := &h.mux
-	m.HandleFunc("GET /{$}", h.overview)
+	for _, p := range []string{"/{$}", "/retries", "/recurring", "/queues", "/servers", "/batches"} {
+		m.HandleFunc("GET "+p, h.page)
+	}
 	m.HandleFunc("GET /jobs", h.jobsIndex)
+	m.HandleFunc("GET /jobs/{key}", h.jobPage)
+	m.HandleFunc("GET /batches/{id}", h.batchPage)
 	m.HandleFunc("GET /assets/{name}", serveAsset)
 	m.HandleFunc("GET /api/overview", h.overview)
 	m.HandleFunc("GET /api/series", h.series)
+	m.HandleFunc("GET /api/jobs/{key}", h.jobs)
 	m.HandleFunc("GET /api/jobs/{id}/logs", h.logs)
-	for _, p := range []string{"", "/api"} {
-		m.HandleFunc("GET "+p+"/jobs/{key}", h.jobs)
-		m.HandleFunc("GET "+p+"/retries", h.retries)
-		m.HandleFunc("GET "+p+"/recurring", h.recurring)
-		m.HandleFunc("GET "+p+"/queues", h.queues)
-		m.HandleFunc("GET "+p+"/servers", h.servers)
-		m.HandleFunc("GET "+p+"/batches", h.batches)
-		m.HandleFunc("GET "+p+"/batches/{id}", h.batch)
-		if h.lr != nil {
-			m.HandleFunc("GET "+p+"/limits", h.limits)
-		}
-		m.HandleFunc("POST "+p+"/jobs/{op}", h.bulk)
-		m.HandleFunc("POST "+p+"/jobs/{id}/{op}", h.jobAction)
-		m.HandleFunc("POST "+p+"/recurring/{id}/{op}", h.recurringAction)
-		m.HandleFunc("POST "+p+"/queues/{name}/{op}", h.queueAction)
+	m.HandleFunc("GET /api/retries", h.retries)
+	m.HandleFunc("GET /api/recurring", h.recurring)
+	m.HandleFunc("GET /api/queues", h.queues)
+	m.HandleFunc("GET /api/servers", h.servers)
+	m.HandleFunc("GET /api/batches", h.batches)
+	m.HandleFunc("GET /api/batches/{id}", h.batch)
+	m.HandleFunc("POST /api/jobs/{op}", h.bulk)
+	m.HandleFunc("POST /api/jobs/{id}/{op}", h.jobAction)
+	m.HandleFunc("POST /api/recurring/{id}/{op}", h.recurringAction)
+	m.HandleFunc("POST /api/queues/{name}/{op}", h.queueAction)
+	if h.lr != nil {
+		m.HandleFunc("GET /limits", h.page)
+		m.HandleFunc("GET /api/limits", h.limits)
 	}
 }
 
@@ -182,14 +182,15 @@ func (h *handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-	if r.Method == http.MethodGet && r.URL.RawQuery != "" && !strings.HasPrefix(p, "/api/") {
+	api := isAPI(p)
+	if r.Method == http.MethodGet && r.URL.RawQuery != "" && !api {
 		if q := r.URL.Query(); q.Has("lang") {
 			h.pick(w, r, p, q)
 			return
 		}
 	}
 	if r.Method != http.MethodGet && r.Method != http.MethodHead {
-		if code := guard(r, a, strings.HasPrefix(p, "/api/")); code != 0 {
+		if code := guard(r, a); code != 0 {
 			http.Error(w, http.StatusText(code), code)
 			return
 		}
@@ -199,6 +200,10 @@ func (h *handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	u := *r.URL
 	u.Path, u.RawPath = p, ""
 	r2.URL = &u
+	if _, pattern := h.mux.Handler(r2); pattern == "" && !api && r.Method == http.MethodGet {
+		h.render(w, r2, http.StatusNotFound)
+		return
+	}
 	h.mux.ServeHTTP(w, r2)
 }
 
@@ -215,8 +220,4 @@ func (h *handler) inner(p string) (string, bool) {
 func writable(r *http.Request) bool {
 	a, _ := r.Context().Value(accessKey{}).(Access)
 	return a == ReadWrite
-}
-
-func isAPI(r *http.Request) bool {
-	return strings.HasPrefix(r.URL.Path, "/api/")
 }

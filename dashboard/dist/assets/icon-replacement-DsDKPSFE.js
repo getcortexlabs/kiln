@@ -1,0 +1,1 @@
+import{i as t,r as a,b as i}from"./main-DakwZqeR.js";import{s as e}from"./effects-CNb2AQgL.js";import"./vue-RKHOdrFP.js";import"./jolt-YmZtjbDy.js";function c(){t([e]),a((o,r)=>i(o,r),e)}export{c as prepareIconReplacement};

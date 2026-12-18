@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{.Boot.Lang}}"{{with .Theme}} data-theme="{{.}}"{{end}}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="{{or .Theme "light dark"}}">
+<title>{{.Boot.Title}}</title>
+<link rel="icon" href="{{.Icon}}" type="image/svg+xml">
+{{- range .Fonts}}
+<link rel="preload" href="{{.}}" as="font" type="font/woff2" crossorigin>
+{{- end}}
+{{- range .Styles}}
+<link rel="stylesheet" href="{{.}}">
+{{- end}}
+{{- range .Preloads}}
+<link rel="modulepreload" href="{{.}}">
+{{- end}}
+<script type="application/json" id="boot">{{.Boot}}</script>
+<script type="module" src="{{.Script}}"></script>
+</head>
+<body>
+<div id="app"></div>
+<noscript>{{.NoScript}}</noscript>
+</body>
+</html>
