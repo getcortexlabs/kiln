@@ -46,7 +46,7 @@ their own or still enqueued inside your database's transactions.
   conformance suite
 
 Everything above is in this repository, under the MIT license. There is no paid edition. The full
-documentation is at [kiln.rafaelaugusto.dev](https://kiln.rafaelaugusto.dev/).
+documentation is at [kiln.getcortexlabs.com](https://kiln.getcortexlabs.com/).
 
 ## Contents
 
@@ -588,7 +588,7 @@ held.
 ## Documentation
 
 - [API reference](https://pkg.go.dev/github.com/getcortexlabs/kiln) on pkg.go.dev
-- [The documentation site](https://kiln.rafaelaugusto.dev/), with everything below
+- [The documentation site](https://kiln.getcortexlabs.com/), with everything below
 - [Storage backends](docs/backends.md): what each database needs, wakeups and the Redis bus
 - [Where jobs live](docs/placement.md): your database, Redis, or both through an outbox
 - [Operating kiln](docs/operating.md): timings, dead workers, connections, polling and health checks
